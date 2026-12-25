@@ -55,7 +55,7 @@ function openNotes() {
   notes = window.open('', 'girih-notes', 'width=900,height=700');
   if (!notes) return;
   notes.document.title = 'Speaker notes';
-  notes.document.body.innerHTML = `<style>body{margin:0;padding:28px 34px;font:26px/1.45 "Segoe UI",system-ui,sans-serif;color:#0d1f3a;background:#f5f9fb}header{display:flex;justify-content:space-between;font-size:22px;color:#4c607c;border-bottom:2px solid #cfe0ea;padding-bottom:12px}h1{font-size:32px;margin:22px 0 14px}p{margin:0 0 .6em;white-space:pre-line}footer{margin-top:26px;color:#4c607c;font-size:22px}</style><header><span id="a"></span><span id="b"></span></header><h1 id="h"></h1><p id="t"></p><footer id="x"></footer>`;
+  notes.document.body.innerHTML = `<style>body{margin:0;padding:28px 34px;font:26px/1.45 "Segoe UI",system-ui,sans-serif;color:#0d1140;background:#f8f9fe}header{display:flex;justify-content:space-between;font-size:22px;color:#4e557f;border-bottom:2px solid #d3d9f0;padding-bottom:12px}h1{font-size:32px;margin:22px 0 14px}p{margin:0 0 .6em;white-space:pre-line}footer{margin-top:26px;color:#4e557f;font-size:22px}</style><header><span id="a"></span><span id="b"></span></header><h1 id="h"></h1><p id="t"></p><footer id="x"></footer>`;
   notes.onkeydown = key; updateNotes(); notes.focus();
 }
 const minutes = s => { const [m, x] = (s.dataset.min || '0:0').split(':'); return +m * 60 + +x; };

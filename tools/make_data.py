@@ -11,7 +11,8 @@ src = here.parent / 'src'
 tmp = pathlib.Path(tempfile.mkdtemp())
 Z, TAU = pattern.Z, (1 + 5 ** .5) / 2
 STEP = TAU + 2
-ART = ['11111', '12221222', '1313131313', '2222222222', '114115114115', '121333121333', '132223132223']
+ART = {'11111': pattern.FIRE, '12221222': pattern.LAGOON, '1313131313': pattern.ROSE, '2222222222': pattern.SUNSET,
+       '114115114115': pattern.SUNSET, '121333121333': pattern.ICE, '132223132223': pattern.LAGOON}
 H14 = [0, 0, 1, 3, 4, 6, 6, 5, 5, 6, 8, 9, 1, 1]
 
 def program(name):
@@ -55,11 +56,15 @@ def headings(code):
     for g in code[1:]: h.append((h[-1] + 3 - int(g)) % 10)
     return h
 
-def save(name, tiles, box=None):
+def save(name, tiles, colors, box=None, center=None, night=False):
     if box is None:
         z, m = [q for _, p in tiles for q in p], .12
         box = (min(q.real for q in z) - m, min(q.imag for q in z) - m, max(q.real for q in z) + m, max(q.imag for q in z) + m)
-    (src / 'art' / f'{name}.svg').write_text(re.sub(r'(\d)\.0(?=[^\d])', r'\1', pattern.art(tiles, box)))
+        if center is None: center = complex(box[0] + box[2], box[1] + box[3]) / 2
+        R = .96 * max(abs(q - center) for q in z)
+    else: center, R = 0j, 13.5
+    svg = pattern.art(tiles, box, pattern.look(colors, center, R, night))
+    (src / 'art' / f'{name}.svg').write_text(re.sub(r'(\d)\.0(?=[^\d])', r'\1', svg))
 
 list_rings, fill, trace = map(program, ['list_rings', 'fill_rings', 'trace_search'])
 print(list_rings('12'))
@@ -80,6 +85,7 @@ assert ok
 right = [['tbd'.index(t.k), [[round(z.real, 4), round(z.imag, 4)] for z in t.p]] for t in tiles
          if max(z.real for z in t.p) > -.1 and min(z.real for z in t.p) < 12.4 and any(abs(z.imag) < 7 for z in t.p)]
 (src / 'pattern.json').write_text(json.dumps(right, separators=(',', ':')))
-save('field', [(t.k, t.p) for t in tiles], (-12.4, -6.975, 12.4, 6.975))
-save('ring14', wall(H14))
-for g in ART: save('r' + g, wall(headings(g)) + [('tb'[k], p) for k, p in filled[g]])
+save('field', [(t.k, t.p) for t in tiles], pattern.SUNSET, (-12.4, -6.975, 12.4, 6.975), night=True)
+passage = complex((7 - 4 * TAU) / 4, TAU ** 2 * math.sin(math.pi / 5) + .18)   # the narrow place: the hottest color
+save('ring14', wall(H14), pattern.SUNSET, center=passage)
+for g, colors in ART.items(): save('r' + g, wall(headings(g)) + [('tb'[k], p) for k, p in filled[g]], colors)

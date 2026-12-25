@@ -82,42 +82,57 @@ def run(N,R,seed,pd,tmax=20):
             rem(o)
         return False
     z=rec();return z,tiles,cnt[0]
-NAVY,TEAL,GOLD,RUST,SKY,IVORY,INK,SPOOL,DEEP='#15386b','#1c8f92','#e3a93c','#b5432e','#7fc3cf','#f8eed6','#0d1f3a','#2ba3a0','#0f5f74'
-COL={(1,3):GOLD,(1,4):SKY,(1,5):SKY,(2,4):SPOOL};SIG=defaultdict(int)
 def inter(a,u,b,v):
     d=u.real*v.imag-u.imag*v.real
     if abs(d)<1e-6: return None
     w=b-a;return a+u*((w.real*v.imag-w.imag*v.real)/d)
-def art(tiles,box,W=.115,O=.028,S=100):
+def rgb(h): return [int(h[i:i+2],16) for i in (1,3,5)]
+def lin(c): return [(x/255)**2.2 for x in c]
+def mix(a,b,t):
+    a,b=(lin(rgb(x)) for x in(a,b));return '#'+''.join('%02x'%round(255*((1-t)*p+t*q)**(1/2.2)) for p,q in zip(a,b))
+def ramp(S,t):
+    t=max(0,min(1,t))*(len(S)-1);i=min(int(t),len(S)-2);return mix(S[i],S[i+1],t-i)
+# Colors from the center outward.
+SUNSET=['#ffc23c','#ff8a3c','#f7564a','#d9337a','#8a34a8','#3b3fc4','#1480c8','#12b0ac']
+LAGOON=['#f4e04d','#8fd14f','#18b7a0','#0b7fb8','#2b3fa8','#5a2a9c']
+ROSE=['#ffc9b8','#ff8fa3','#e83f7f','#a02c9c','#4a2ea0']
+FIRE=['#ffd95a','#ffae35','#ff7a35','#e23452','#8a1f5c']
+ICE=['#a5ecf5','#5ac8fa','#2f7bf0','#4339c9','#7a2bb8']
+INK,WHITE='#141a4d','#ffffff'
+def look(colors,center,R,night=False):
+    """Colors follow the distance from center (up to R). Dark stars at night, white stars by day."""
+    g=lambda z:ramp(colors,abs(z-center)/R)
+    if night: return dict(ink=INK,band=WHITE,W=.085,O=.018,cell=lambda z,n:g(z),tri=lambda z:mix(g(z),WHITE,.6),
+        star=lambda z,k,tip:(mix('#2a3488',ramp(colors,max(.42,abs(z-center)/R)),.38) if tip else INK) if k=='d' else ('#262e80' if tip else '#1a2060'))
+    return dict(ink=WHITE,band=INK,W=.05,O=.03,cell=lambda z,n:g(z),tri=lambda z:mix(g(z),WHITE,.6),
+        star=lambda z,k,tip:mix(g(z),WHITE,(1 if tip else .72) if k=='d' else (.75 if tip else .5)))
+def art(tiles,box,st,S=100):
+    """Bands and colored cells on the tiles, as SVG. st is a look from look()."""
     x0,y0,x1,y1=box;P=lambda z:f'{(z.real-x0)*S:.1f} {(y1-z.imag)*S:.1f}'
     path=lambda p,c=True:'M'+'L'.join(P(z) for z in p)+('Z' if c else '')
-    o=[];star=[];V=defaultdict(list);seg=[];cr={};tri=[];link=[]
+    fill=lambda p,f:f'<path d="{path(p)}" fill="{f}" stroke="{f}" stroke-width=".8"/>'
+    o=[]
+    star=[];V=defaultdict(list);seg=[];cr={};tri=[];link=[]
     for k,p in tiles:
         n=len(p);c=sum(p)/n
         if not(x0-3<c.real<x1+3 and y0-3<c.imag<y1+3): continue
         M=[(p[i]+p[(i+1)%n])/2 for i in range(n)];d=[p[(i+1)%n]-p[i] for i in range(n)];r=cmath.rect(1,math.radians(54));out=[]
-        ray=lambda i,f:d[i]*r if f else -d[i]*r.conjugate()   # from side i toward its end (f) or its start
-        rx=[j for j in range(n) if (d[j-1].conjugate()*d[j]).imag<-1e-6]   # the two inward corners of a bowtie
-        Kw={}
+        ray=lambda i,f:d[i]*r if f else -d[i]*r.conjugate()
+        rx=[j for j in range(n) if (d[j-1].conjugate()*d[j]).imag<-1e-6];Kw={}
         for j in rx: Kw[j]=inter(M[j],ray(j,0),M[(j+2)%n],ray((j+2)%n,1));seg.append([M[j],Kw[j],M[(j+2)%n]]);tri.append([M[j],M[(j+1)%n],M[(j+2)%n],Kw[j]])
         for i in range(n):
-            j=(i+1)%n;out.append(M[i])
+            j=(i+1)%n;out.append((M[i],1))
             if j in rx: V[key(p[j])].append((p[j],k,[M[i],Kw[(j+3)%n],Kw[j],M[j]]))
             else:
                 K=inter(M[i],ray(i,1),M[j],ray(j,0))
-                if K is not None: out.append(K)
+                if K is not None: out.append((K,0))
                 q=[M[i]]+([K] if K is not None else [])+[M[j]];seg.append(q);V[key(p[j])].append((p[j],k,q))
-            m=1j*d[i];cr[key(M[i])]=(M[i],m*cmath.rect(1,math.radians(36)))
+            cr[key(M[i])]=(M[i],1j*d[i]*cmath.rect(1,math.radians(36)))
         if rx: link.append([key(p[j]) for j in rx]);continue
-        star.append((k,c,out,d[0]))
-    for k,c,q,d in star:
-        o.append(f'<path d="{path(q)}" fill="{NAVY if k=='d' else DEEP}"/>')
-        if k=='d':
-            T=1.618034
-            u=d/abs(d)*-1j
-            for R1,R2,f,rot in((1.06,.62,GOLD,0),(.80,.47,NAVY,0),(.56,.33,SKY,0),(.2,.2,GOLD,0)):
-                pts=[c+u*cmath.rect(R1 if i%2==0 else R2,math.pi*i/10) for i in range(20)];o.append(f'<path d="{path(pts)}" fill="{f}"/>')
-    o.append(f'<path d="{"".join(path(t) for t in tri)}" fill="{RUST}"/>')
+        star.append((k,c,out))
+    for k,c,out in star:     # folded stars: two triangles for each ray
+        for i,(z,tip) in enumerate(out): o.append(fill([c,z,out[(i+1)%len(out)][0]],st['star'](c,k,tip)))
+    for t in tri: o.append(fill(t,st['tri'](sum(t)/4)))
     par={v:v for v in V}
     def root(v):
         while par[v]!=v: v=par[v]
@@ -126,14 +141,19 @@ def art(tiles,box,W=.115,O=.028,S=100):
     comp=defaultdict(list)
     for v in V: comp[root(v)].append(v)
     for vs in comp.values():
-        sg=(len(vs),sum(len(V[v]) for v in vs));SIG[sg]+=1;f=COL.get(sg,DEEP)
+        m=sum(V[v][0][0] for v in vs)/len(vs);f=st['cell'](m,len(vs))
         for v in vs:
-            l=V[v];z=l[0][0];q=sorted((w for t in l for w in t[2]),key=lambda w:cmath.phase(w-z))
-            o.append(f'<path d="{path(q)}" fill="{f}" stroke="{f}" stroke-width="1"/>')
-    J='fill="none" stroke-linejoin="miter" stroke-miterlimit="6"'
+            z=V[v][0][0]
+            for _,k,q in V[v]:
+                w=[z]+q;a=(sum(q)/len(q)-z);s=(a/abs(a)*cmath.rect(1,-2.2)).real   # light from the upper left
+                o.append(fill(w,mix(f,'#ffffff',.16*s) if s>0 else mix(f,'#0b1030',-.16*s)))
+    W,O=st['W'],st['O'];J='fill="none" stroke-linejoin="miter" stroke-miterlimit="6" stroke-linecap="round"'
     allp=''.join(path(q,False) for q in seg)
-    o.append(f'<path d="{allp}" {J} stroke-linecap="round" stroke="{INK}" stroke-width="{(W+2*O)*S:.1f}"/><path d="{allp}" {J} stroke-linecap="round" stroke="{IVORY}" stroke-width="{W*S:.1f}"/>')
+    ws=lambda x:f'{x*S:.1f}'
+    o.append(f'<path d="{allp}" {J} stroke="{st["ink"]}" stroke-width="{ws(W+2*O)}"/>')
+    B=st['band']
+    o.append(f'<path d="{allp}" {J} stroke="{B}" stroke-width="{ws(W)}"/>')
     e=(W/2+O)/math.sin(math.radians(72))+W*.36
-    ov,ov2=[''.join(path([m-u/abs(u)*h,m+u/abs(u)*h],False) for m,u in cr.values()) for h in (e,e+.02)]
-    o.append(f'<path d="{ov}" fill="none" stroke="{INK}" stroke-width="{(W+2*O)*S:.1f}"/><path d="{ov2}" fill="none" stroke="{IVORY}" stroke-width="{W*S:.1f}"/>')
+    for h,c,w in((e,st['ink'],W+2*O),(e+.02,B,W)):
+        o.append(f'<path d="{"".join(path([m-u/abs(u)*h,m+u/abs(u)*h],False) for m,u in cr.values())}" fill="none" stroke="{c}" stroke-width="{ws(w)}"/>')
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {(x1-x0)*S:.0f} {(y1-y0)*S:.0f}">'+''.join(o)+'</svg>'

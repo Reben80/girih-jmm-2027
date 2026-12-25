@@ -61,7 +61,7 @@ const FIG = {
     svg.style.overflow = 'hidden';
     const id = 'c' + ids++;
     svg.innerHTML = `<clipPath id="${id}"><rect x="0" y="-7" width="13" height="14"/></clipPath><g ${at(from(1))}><g clip-path="url(#${id})">` +
-      PATTERN.map(([k, p]) => piece({ kind: ['bowtie', 'bobbin', 'decagon'][k], pts: p }, .07)).join('') + '</g>' + line([0, 7], [0, -7], '#f8eed6', .1) + '</g>';
+      PATTERN.map(([k, p]) => piece({ kind: ['bowtie', 'bobbin', 'decagon'][k], pts: p }, .07)).join('') + '</g>' + line([0, 7], [0, -7], '#ffffff', .1) + '</g>';
   },
   tiles(svg) {
     const D = decagon([0, 0]), B = tile(3, 0, [3.6, -.95]), T = tile(0, 0, [6.3, -.95]);
@@ -71,7 +71,7 @@ const FIG = {
       const n = t.pts.length, a = t.pts[mod(i - 1, n)], b = t.pts[(i + 1) % n];
       const ang = mod(Math.atan2(a[1] - p[1], a[0] - p[0]) - Math.atan2(b[1] - p[1], b[0] - p[0]), 2 * Math.PI), m = Math.atan2(b[1] - p[1], b[0] - p[0]) + ang / 2;
       const deg = Math.round(ang * 180 / Math.PI), r = deg === 72 ? .34 : .3;
-      return text(add(p, [Math.cos(m), Math.sin(m)], r), deg + '°', .165, { fill: '#fff', style: `font-weight:700;fill:${t.kind === 'bowtie' ? '#0d1f3a' : '#fff'}` });
+      return text(add(p, [Math.cos(m), Math.sin(m)], r), deg + '°', .165, { fill: '#fff', style: `font-weight:700;fill:${t.kind === 'bowtie' ? '#0d1140' : '#fff'}` });
     }).join('');
     const name = (x, s, k) => text([x, -2.08], s, .38, { style: 'font-weight:700' });
     svg.innerHTML = piece(D) + piece(B) + piece(T) + mark(D) + mark(B) + mark(T) + name(0, 'decagon') + name(4.1, 'bobbin') + name(6.8, 'bowtie');
@@ -174,8 +174,8 @@ const FIG = {
     svg.innerHTML = L.map((g, i) => {
       const R = ringOf(g), b = box(all(R), 0), k = Math.min(92 / b[2], 116 / b[3]) , r = Math.floor(i / cols), last = r === rows - 1 ? (cols - L.length % cols) % cols * w / 2 : 0;
       const x = (i % cols + .5) * w + last - k * (b[0] + b[2] / 2), y = (r + .5) * h - k * (b[1] + b[3] / 2);
-      const pl = (t, c) => poly(t.pts, c, .1).replace('#fff', '#0d1f3a');
-      return `<g transform="translate(${f(x)} ${f(y)}) scale(${f(k)})">${R.links.map(t => pl(t, '#54749c')).join('')}${R.decagons.map(t => pl(t, '#8fb0d0')).join('')}<g ${at(from(1, i * .012))}>${fills(g).map(t => pl(t, COLORS[t.kind])).join('')}</g></g>`;
+      const pl = (t, c) => poly(t.pts, c, .1).replace('#fff', '#0d1140');
+      return `<g transform="translate(${f(x)} ${f(y)}) scale(${f(k)})">${R.links.map(t => pl(t, '#5560a8')).join('')}${R.decagons.map(t => pl(t, '#a3b0ea')).join('')}<g ${at(from(1, i * .012))}>${fills(g).map(t => pl(t, COLORS[t.kind])).join('')}</g></g>`;
     }).join('');
     view(svg, [0, 0, cols * w, rows * h]);
   },
@@ -286,11 +286,11 @@ function byAngle(T) {
 const EACH = {
   history(el) {
     const use = (x, y, w, n = 'field') => `<svg x="${x}" y="${y}" width="${w}" height="${w * .5625}" viewBox="0 0 2480 1395"><use href="#art-${n}"/></svg>`;
-    const cut = (d, inside, line = '#15386b') => { const id = 'c' + ids++; return `<clipPath id="${id}"><path d="${d}"/></clipPath><path d="${d}" fill="#15386b"/><g clip-path="url(#${id})">${inside}</g><path d="${d}" fill="none" stroke="${line}" stroke-width="5" stroke-linejoin="round"/>`; };
-    const tower = cut('M58 250V84H182V250Z', use(-90, 60, 430)) + '<path d="M50 84L120 14L190 84Z" fill="#7f9dc0" stroke="#15386b" stroke-width="5" stroke-linejoin="round"/><path d="M40 250H200" stroke="#15386b" stroke-width="8"/>' +
-      '<path d="M99 84V250M141 84V250" stroke="#15386b" stroke-width="5"/>';
-    const arch = '<path d="M14 250V22H226V250Z" fill="#15386b"/>' + cut('M44 250V130C44 84 84 62 120 40C156 62 196 84 196 130V250Z', use(-260, -40, 760), '#e3a93c');
-    const scroll = cut('M24 62H216V202H24Z', use(-70, 25, 400)) + [16, 224].map(x => `<rect x="${x - 13}" y="44" width="26" height="176" rx="13" fill="#e3a93c" stroke="#15386b" stroke-width="5"/>`).join('');
+    const cut = (d, inside, line = '#1e2a78') => { const id = 'c' + ids++; return `<clipPath id="${id}"><path d="${d}"/></clipPath><path d="${d}" fill="#1e2a78"/><g clip-path="url(#${id})">${inside}</g><path d="${d}" fill="none" stroke="${line}" stroke-width="5" stroke-linejoin="round"/>`; };
+    const tower = cut('M58 250V84H182V250Z', use(-90, 60, 430)) + '<path d="M50 84L120 14L190 84Z" fill="#8f9fd6" stroke="#1e2a78" stroke-width="5" stroke-linejoin="round"/><path d="M40 250H200" stroke="#1e2a78" stroke-width="8"/>' +
+      '<path d="M99 84V250M141 84V250" stroke="#1e2a78" stroke-width="5"/>';
+    const arch = '<path d="M14 250V22H226V250Z" fill="#1e2a78"/>' + cut('M44 250V130C44 84 84 62 120 40C156 62 196 84 196 130V250Z', use(-260, -40, 760), '#ffae35');
+    const scroll = cut('M24 62H216V202H24Z', use(-70, 25, 400)) + [16, 224].map(x => `<rect x="${x - 13}" y="44" width="26" height="176" rx="13" fill="#ffae35" stroke="#1e2a78" stroke-width="5"/>`).join('');
     const penrose = () => {  // Robinson triangles, cut four times
       let T = [...Array(10).keys()].map(i => { let b = dir(i - .5), c = dir(i + .5); if (i % 2) [b, c] = [c, b]; return [0, [0, 0], b, c]; });
       const q = (a, b) => add(a, add(b, a, -1), 1 / TAU);
@@ -298,7 +298,7 @@ const EACH = {
       return `<g transform="translate(120 135) scale(112)">${T.map(([t, a, b, c]) => { const l = t ? 'var(--bow)' : 'var(--navy)', g = p => f(p[0]) + ' ' + f(-p[1]); return `<path d="M${g(a)}L${g(b)}L${g(c)}Z" fill="${l}" stroke="${l}" stroke-width=".006"/><path d="M${g(c)}L${g(a)}L${g(b)}" fill="none" stroke="#fff" stroke-width=".014" stroke-linejoin="round"/>`; }).join('')}</g>`;
     };
     const walk = (dirs, z) => dirs.slice(0, -1).reduce((p, d) => [...p, add(p.at(-1), dir(d))], [z]);
-    const five = `<g transform="translate(120 135) scale(37)">${piece(decagon([-1.3, 1.25]), .05)}${poly(walk([0, 2, 4, 6, 8], [1.05, .75]), '#7fc3cf', .05)}${piece(tile(3, 0, [-2.2, -2.55]), .05)}${poly(walk([0, 2, 5, 7], [-.15, -2.15]), '#c23b22', .05)}${piece(tile(0, 0, [1.75, -2.55]), .05)}</g>`;
+    const five = `<g transform="translate(120 135) scale(37)">${piece(decagon([-1.3, 1.25]), .05)}${poly(walk([0, 2, 4, 6, 8], [1.05, .75]), '#5ac8fa', .05)}${piece(tile(3, 0, [-2.2, -2.55]), .05)}${poly(walk([0, 2, 5, 7], [-.15, -2.15]), '#d92d4c', .05)}${piece(tile(0, 0, [1.75, -2.55]), .05)}</g>`;
     const R = ringOf('11111'), b = box(all(R), .1), k = 232 / Math.max(b[2], b[3]);
     const dewar = `<g transform="translate(${f(120 - k * (b[0] + b[2] / 2))} ${f(135 - k * (b[1] + b[3] / 2))}) scale(${f(k)})">${wall(R, .07)}${fills('11111').map(t => piece(t, .07)).join('')}</g>`;
     el.innerHTML = [[0, tower, '1197', 'A ten-sided tomb tower in Maragha, Iran, covered with pentagons and decagons'], [0, arch, '1453', 'Darb-i Imam shrine, Isfahan: a small pattern inside a large one'], [0, scroll, 'about 1500', 'The Topkapi Scroll: a pattern book, 29.5 meters long, 114 patterns'],
