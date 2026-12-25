@@ -1,0 +1,285 @@
+<section class="title bleed" data-min="0:30">
+  <div class="box art" style="inset:0"><svg data-art="field" preserveAspectRatio="xMidYMid slice"></svg></div>
+  <div class="panel">
+    <h1>Can every ring of decagons be filled?</h1>
+    <p class="who">Rebin Muhammad<br><span>Montgomery College</span></p>
+    <p class="who" style="margin-top:28px">Alexandra Veremeychik<br><span>University of Maryland</span></p>
+    <p class="where">SIGMAA Special Session on Mathematics and the Arts, IV<br>Joint Mathematics Meetings 2027</p>
+  </div>
+  <aside>Good morning / afternoon. I am Rebin Muhammad, and this is joint work with Alexandra Veremeychik.
+The talk is about one simple question on tiles from Islamic geometric art. The question looks like a puzzle for children, but the answer surprised us.</aside>
+</section>
+
+<section class="bleed" data-steps="1" data-min="1:15">
+  <div class="box art" style="inset:0"><svg data-art="field" preserveAspectRatio="xMidYMid slice"></svg></div>
+  <svg class="box" data-fig="under" style="inset:0;width:1920px;height:1080px"></svg>
+  <div class="box" style="left:0;right:0;bottom:0;padding:30px 110px 34px;background:#0f2a52;color:#eaf2f7;border-top:8px solid var(--bow)">
+    <p class="big" style="font-family:Garamond,Georgia,serif;font-weight:600;margin:0">A girih pattern can hide a simple tiling</p>
+    <p style="margin:6px 0 0;color:#c4d6e4;font-size:36px">The bands always cross at the middle of a tile side. (Lu and Steinhardt, 2007)</p>
+  </div>
+  <aside>This is a girih pattern: interlaced bands with stars. "Girih" is the Persian word for knot.
+NEXT: under the bands there is a tiling. The bands cross at the middle of each tile side, so the tiles carry the whole pattern.
+Lu and Steinhardt wrote about these tiles in Science in 2007. We drew this pattern ourselves with a small program.</aside>
+</section>
+
+<section data-min="1:00">
+  <h2>We use three of the five girih tiles</h2>
+  <svg class="box" data-fig="tiles" style="left:110px;top:235px;width:1700px;height:560px"></svg>
+  <p class="box big" style="left:110px;right:110px;bottom:92px">Every side has length 1. Every corner is 72°, 144° or 216°.</p>
+  <aside>A decagon, a bobbin and a bowtie. All sides have the same length, so any two sides can be glued.
+Remember the corners: 72, 144, 216. All are multiples of 72 degrees. This small fact is used in the proof later.</aside>
+</section>
+
+<section data-steps="2" data-min="1:00">
+  <h2>A bowtie joins two decagons</h2>
+  <svg class="box" data-fig="joint" style="left:110px;top:200px;width:1700px;height:560px"></svg>
+  <div class="box" style="left:110px;right:110px;bottom:84px">
+    <p data-from="1">Each decagon puts one corner into a notch of the bowtie: 144° + 216° = 360°.</p>
+    <p data-from="2">The centers are then <span class="math"><i>τ</i> + 2 ≈ 3.618</span> apart, where <span class="math"><i>τ</i> = (1 + √5)/2</span> is the golden ratio.</p>
+  </div>
+  <aside>NEXT: the decagons slide into the two notches. The corner of the decagon and the notch of the bowtie make a full turn, so there is no gap.
+NEXT: the distance between the centers is tau plus 2. The golden ratio is already here.
+This is how we read the joint in Robert Dewar's 2009 drawing.</aside>
+</section>
+
+<section data-steps="2" data-min="1:00">
+  <h2>Close the chain and you get a circuit</h2>
+  <svg class="box" data-fig="chain" style="left:60px;top:190px;width:1080px;height:850px"></svg>
+  <div class="box" style="left:1190px;width:620px;top:380px">
+    <p>A <b>girih circuit</b> is a closed ring of decagons, each joined to the next by one bowtie.</p>
+    <p data-from="2">Inside the ring there is a hole.</p>
+  </div>
+  <aside>NEXT: we add one decagon after another until the chain closes. This one has 10 decagons.
+NEXT: the light area in the middle is the hole. The whole talk is about this hole.</aside>
+</section>
+
+<section data-steps="1" data-min="1:15">
+  <h2>Can the hole always be filled?</h2>
+  <svg class="box" data-fig="fill" style="left:60px;top:190px;width:1080px;height:850px"></svg>
+  <div class="box" style="left:1190px;width:640px;top:340px">
+    <p>Use only <b class="bow">bowties</b> and <b class="bob">bobbins</b>. No gaps and no overlaps.</p>
+    <p>This is a question of Robert Dewar (2009), who drew many circuits with filled holes.</p>
+    <p data-from="1" style="transition-delay:1.6s">Here the answer is yes. Is it yes for <i>every</i> circuit?</p>
+  </div>
+  <aside>The rule of the game: fill the hole with bowties and bobbins only.
+The question comes from Robert Dewar's 2009 article in Symmetry: Culture and Science.
+NEXT: for this ring it works. Ask the audience: who thinks it always works? Raise your hand.</aside>
+</section>
+
+<section data-min="1:00">
+  <h2>Which rings count?</h2>
+  <div class="grid" style="top:215px;grid-template-columns:repeat(3,1fr)">
+    <div><svg data-fig="ok" style="height:560px"></svg><p class="cap"><b>Allowed</b><br>Pieces meet only at the joints.</p></div>
+    <div><svg data-fig="overlap" style="height:560px"></svg><p class="cap"><b class="rust">Not allowed</b><br>Two parts of the ring overlap.</p></div>
+    <div><svg data-fig="crowd" style="height:560px"></svg><p class="cap"><b class="rust">Not allowed</b><br>Two connecting bowties touch.</p></div>
+  </div>
+  <aside>We must say which rings are allowed. Left: a good ring.
+Middle: the chain closes, but two parts of it lie on top of each other.
+Right: two connectors touch on the same decagon. Dewar's rule forbids this too.</aside>
+</section>
+
+<section data-steps="1" data-min="1:00">
+  <h2>A ring is a short list of numbers</h2>
+  <svg class="box" data-fig="code" style="left:60px;top:190px;width:1080px;height:850px"></svg>
+  <div class="box" style="left:1190px;width:640px;top:330px">
+    <p>On each decagon, count the free sides that face the hole. Each number is from 1 to 5.</p>
+    <p class="num" data-from="1" style="font-size:78px;letter-spacing:.02em">1&thinsp;2&thinsp;1&thinsp;3&thinsp;1&thinsp;2&thinsp;1&thinsp;3</p>
+    <p data-from="1">For <i class="math">n</i> decagons the numbers add up to <span class="math">3<i>n</i> − 10</span>. Here <span class="math">3 · 8 − 10 = 14</span>.</p>
+    <p data-from="1">So a computer can list every ring.</p>
+  </div>
+  <aside>The numbers count the free sides of each decagon toward the hole. They are the red sides.
+NEXT: this list tells us everything about the ring. We can build the ring again from the list.
+The sum must be 3n minus 10, because the ring turns once around. So for each n there are finitely many lists, and a computer can go through all of them.</aside>
+</section>
+
+<section data-steps="2" data-min="1:15">
+  <h2>The golden ratio counts the tiles for us</h2>
+  <svg class="box" data-fig="areas" style="left:110px;top:235px;width:1700px;height:500px"></svg>
+  <div class="box" style="left:110px;right:110px;bottom:84px">
+    <p data-from="1">The hole of the smallest ring is itself a decagon: area <span class="math">1 + 3<i>τ</i></span>, so <b class="bow">1 bowtie</b> and <b class="bob">3 bobbins</b>.</p>
+    <p data-from="2"><i class="math">τ</i> is irrational, so an area <span class="math"><i>u</i> + <i>v</i><i>τ</i></span> can only be made with <i class="math">u</i> bowties and <i class="math">v</i> bobbins.</p>
+  </div>
+  <aside>Take the bowtie as the unit of area. Then the bobbin has area exactly tau.
+NEXT: the smallest ring has 5 decagons. Its hole has the area 1 plus 3 tau, so one bowtie and three bobbins. And it works.
+NEXT: because tau is irrational, there is only one possible pair of numbers. So the area of the hole tells us exactly how many tiles of each kind we need, before we try anything.</aside>
+</section>
+
+<section class="bleed dark" data-steps="1" data-min="1:15">
+  <svg class="box" data-fig="wall" style="left:60px;top:36px;width:1800px;height:876px"></svg>
+  <h2 style="top:auto;bottom:62px;font-size:72px">All 117 rings with 5 to 11 decagons can be filled</h2>
+  <aside>Here are all of them. Every allowed ring from 5 to 11 decagons, up to rotation and reflection. There are 117.
+NEXT: and every one of them can be filled. Give the audience a moment to look.
+It is natural to believe that it always works. (Pause.)</aside>
+</section>
+
+<section data-steps="2" data-min="1:15">
+  <h2>Then we met this ring of 14</h2>
+  <svg class="box" data-fig="r14" style="left:60px;top:190px;width:1130px;height:850px"></svg>
+  <div class="box" style="left:1250px;width:570px;top:270px">
+    <p data-from="1">The hole has area <span class="math">12 + 17<i>τ</i></span>.</p>
+    <svg data-from="1" data-fig="heap" style="width:560px;height:400px;margin:10px 0 24px"></svg>
+    <p data-from="1">So it needs exactly <b class="bow">12 bowties</b> and <b class="bob">17 bobbins</b>.</p>
+    <p data-from="2" class="big rust"><b>It cannot be filled.</b></p>
+  </div>
+  <aside>This ring has 14 decagons.
+NEXT: the area test is perfect: 12 bowties and 17 bobbins. So the area gives no reason to fail.
+NEXT: but no filling exists. And we can prove it by hand. The next three slides are the proof.</aside>
+</section>
+
+<section data-steps="1" data-min="0:45">
+  <h2>Look at the narrow place in the middle</h2>
+  <svg class="box" data-fig="zoom" style="left:110px;top:200px;width:1700px;height:700px;overflow:hidden;border-radius:12px"></svg>
+  <p class="box" data-from="1" style="left:110px;right:110px;bottom:72px">Two decagons face each other. The gap between them is only 0.363 high. Some tile must cover side <i class="math">AB</i>.</p>
+  <aside>NEXT: we zoom in to the center of the ring. Two decagons almost touch. The gap is about one third of a side.
+Look at the side AB of the lower decagon. If the hole is filled, some tile must sit on AB. Which tile can it be?</aside>
+</section>
+
+<section data-steps="6" data-min="1:15">
+  <h2>There are only six ways to cover <i>AB</i></h2>
+  <div class="grid" data-fig-each="six" style="top:205px;grid-template-columns:repeat(3,1fr);gap:26px 40px"></div>
+  <aside>The tile on AB must use the whole side AB. The reason: all corners are multiples of 72 degrees, and these can never add up to a straight angle of 180.
+So there are three ways to place a bowtie and three ways to place a bobbin.
+Press NEXT six times, one for each. Red shows where the tile runs into the upper decagon. All six fail.</aside>
+</section>
+
+<section data-steps="3" data-min="1:15">
+  <h2>Why nothing fits</h2>
+  <svg class="box" data-fig="why" style="left:90px;top:210px;width:1010px;height:790px"></svg>
+  <div class="box" style="left:1170px;width:650px;top:250px">
+    <p data-from="1">Let <i class="math">Q</i> be the point straight above the middle of <i class="math">AB</i>, on the upper decagon.</p>
+    <p data-from="2">Both sides of the tile next to <i class="math">AB</i> reach up to the height of <i class="math">Q</i>, and lean in by at most 0.118. That is far less than ½.</p>
+    <p data-from="3">So every tile on <i class="math">AB</i> has <i class="math">Q</i> <b>inside</b>, and overlaps the upper decagon. <span style="display:inline-block;width:.62em;height:.62em;background:currentColor;margin-left:.2em"></span></p>
+    <p data-from="3" class="soft small" style="margin-top:36px">This is a complete proof by hand. No computer is needed.</p>
+  </div>
+  <aside>One picture explains all six cases.
+NEXT: Q is the point above the middle of AB. It lies on the side of the upper decagon, because the upper decagon is moved sideways by only 0.264, less than one half.
+NEXT: the sides of any tile rise at least to this height, and they lean inward by at most 0.118.
+NEXT: so Q is strictly inside the tile. But Q is on the decagon, so the tile and the decagon overlap. That is the whole proof.
+If someone asks about the bowtie: we use only its lower half, which is convex.</aside>
+</section>
+
+<section data-steps="3" data-min="1:00">
+  <h2>The same trap works in longer rings</h2>
+  <svg class="box" data-fig="family" style="left:110px;top:200px;width:1700px;height:690px"></svg>
+  <p class="box" style="left:110px;right:110px;bottom:72px"><span data-from="3">Add two decagons and the narrow place stays. So <b>every size from 14 up</b> has a ring that cannot be filled.</span></p>
+  <aside>We can make the ring longer without touching the narrow place in the middle.
+Top row: 14, 16, 18, 20 decagons. Bottom row: 15, 17, 19, 21.
+NEXT three times. Each step adds two decagons, one above and one below.
+So for every number from 14 up, there is a ring that cannot be filled. This is also proved by hand.</aside>
+</section>
+
+<section data-steps="1" data-min="1:15">
+  <h2>What about 12 and 13? We ask a computer</h2>
+  <svg class="box" data-fig="search" style="left:60px;top:190px;width:1060px;height:850px"></svg>
+  <div class="box" style="left:1190px;width:640px;top:250px">
+    <ol>
+      <li>Find the open side with the fewest tiles that fit.</li>
+      <li>Try each tile that fits.</li>
+      <li>If some side has no tile, go back.</li>
+    </ol>
+    <p data-from="1" style="margin-top:46px"><span class="num" data-count>0</span><br>tiles tried</p>
+    <p data-from="1" class="rust" data-verdict><b>Every path ends. No filling exists.</b></p>
+  </div>
+  <aside>For smaller rings our trap does not appear, so we search all possibilities. This is called backtracking.
+NEXT: this plays the real search, step by step, on a ring of 12 decagons. It takes about 15 seconds. You see tiles go in and come out again.
+At the end every path is dead. So this ring of 12 cannot be filled. The computer checked everything, but it does not give us a short reason.</aside>
+</section>
+
+<section data-min="1:15">
+  <h2>The first failures come at 12</h2>
+  <table style="top:270px">
+    <thead><tr><th>Decagons</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th></tr></thead>
+    <tbody>
+    <tr><td>Different rings</td><td>1</td><td>1</td><td>1</td><td>5</td><td>8</td><td>32</td><td>69</td><td>282</td><td>857</td><td>3,302</td></tr>
+    <tr><td>Can be filled</td><td>1</td><td>1</td><td>1</td><td>5</td><td>8</td><td>32</td><td>69</td><td>279</td><td>846</td><td>3,219</td></tr>
+    <tr><td>Cannot be filled</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td><td class="hit">3</td><td class="hit">11</td><td class="hit">83</td></tr>
+    </tbody>
+  </table>
+  <div class="box" style="left:110px;right:110px;bottom:130px"><p>Failures are rare: about 1% of the rings at 12 and 13, and 2.5% at 14.</p>
+  <p class="soft small">Rings are counted up to rotation and reflection. Separate programs gave the same counts.</p></div>
+  <aside>This is the full count. Read the last row: zero, zero, zero, and then 3, 11, 83.
+Failures are rare. If you try rings by hand, you will probably never meet one. This is why the question is hard to answer with paper tiles only.</aside>
+</section>
+
+<section data-min="1:00">
+  <h2>Three rings of 12 cannot be filled</h2>
+  <div class="grid" data-fig-each="three" style="top:225px;grid-template-columns:repeat(3,1fr)"></div>
+  <p class="box" style="left:110px;right:110px;bottom:72px">Here no single side is blocked: every side of the hole accepts at least 4 placements. The only proof we know is the <b>computer search</b>.</p>
+  <aside>These are the three smallest failures.
+They are different from the ring of 14. On every side of the hole some tile fits, in at least four ways. The trouble comes only after several tiles.
+So we have a computer proof but no short proof by hand. If you find one, please tell us.</aside>
+</section>
+
+<section data-min="1:00">
+  <h2>The answer</h2>
+  <p class="box" style="left:110px;right:200px;top:210px;font:500 70px/1.18 Garamond,Georgia,serif">A ring of <i>n</i> decagons that cannot be filled exists exactly when <span class="rust"><i>n</i> is 12 or more</span>.</p>
+  <svg class="box" data-fig="line" style="left:110px;top:490px;width:1700px;height:440px"></svg>
+  <aside>So the answer to the question is no, not always.
+From 5 to 11 every ring can be filled. At 12 and 13 a few fail. From 14 up there is always one that fails.
+Be clear about the two kinds of proof: up to 13 it is an exhaustive computer search. From 14 up it is a proof by hand.
+All this is for the joint that we read from Dewar's drawing.</aside>
+</section>
+
+<section class="bleed dark" data-steps="1" data-min="0:45">
+  <svg class="box" data-fig="plainring" style="left:60px;top:60px;width:960px;height:960px"></svg>
+  <div class="box art" data-from="1" style="left:60px;top:60px;width:960px;height:960px;transition-duration:1.4s"><svg data-art="r2222222222"></svg></div>
+  <div class="box" style="left:1130px;width:680px;top:400px">
+    <p style="font:600 80px/1.05 Garamond,Georgia,serif">A filled ring is already a pattern</p>
+    <p style="margin-top:30px;color:#c4d6e4">Draw the bands on each tile, and they join by themselves.</p>
+  </div>
+  <aside>Now back to the art. This is a filled ring of 10 decagons.
+NEXT: we draw the bands on each tile. They meet at the middle of the sides, so they always join. The mathematics gives us the pattern for free.</aside>
+</section>
+
+<section class="bleed dark" data-min="0:45">
+  <div class="box art" style="left:60px;top:50px;width:1800px;height:850px" data-gallery></div>
+  <h2 style="top:auto;bottom:58px;font-size:72px">Every fillable ring gives a new design</h2>
+  <aside>A few examples, all from our list of rings. We have hundreds of these, one for each fillable ring, and many rings can be filled in more than one way.
+Let the pictures work. Do not say much here.</aside>
+</section>
+
+<section class="bleed dark" data-min="0:45">
+  <div class="box art" style="left:60px;top:90px;width:1190px;height:900px"><svg data-art="ring14"></svg></div>
+  <div class="box" style="left:1310px;width:530px;top:360px">
+    <p style="font:600 80px/1.05 Garamond,Georgia,serif">And one that can never be finished</p>
+    <p style="margin-top:30px;color:#c4d6e4">The ring of 14, with the bands on its border.</p>
+  </div>
+  <aside>And this is our ring of 14 with the same decoration. The border is perfect, but with these tiles nobody can ever finish the middle.
+I like this as a picture of the theorem.</aside>
+</section>
+
+<section data-min="1:00">
+  <h2>Open questions</h2>
+  <ol class="box big" style="left:110px;width:1010px;top:250px;line-height:1.25">
+    <li>Is there a short proof by hand for the three rings of 12?</li>
+    <li>As rings grow, what share of them cannot be filled? Zero, all, or something between?</li>
+    <li>Which extra girih tile would let us fill every ring?</li>
+  </ol>
+  <svg class="box" data-fig="openring" style="left:1200px;top:250px;width:620px;height:640px"></svg>
+  <aside>Three questions we cannot answer yet.
+One: a short proof for the three rings of 12.
+Two: up to 14 the share of failures is small but grows. We do not know what happens later.
+Three: if we allow one more tile, for example the pentagon, can we always fill?</aside>
+</section>
+
+<section class="dark" data-min="0:30">
+  <h2 style="font-size:112px;top:110px">Thank you</h2>
+  <div class="box" style="left:110px;width:1000px;top:300px">
+    <p>Rebin Muhammad, Montgomery College<br>Alexandra Veremeychik, University of Maryland</p>
+    <div class="refs soft" style="margin-top:64px">
+      <p>R. E. Dewar, Islamic girih tiles in their own right as a history lesson and design exercise in the classroom, <i>Symmetry: Culture and Science</i> 20 (2009), 201–216.</p>
+      <p>P. J. Lu and P. J. Steinhardt, Decagonal and quasi-crystalline tilings in medieval Islamic architecture, <i>Science</i> 315 (2007), 1106–1110.</p>
+      <p>P. R. Cromwell, The search for quasi-periodicity in Islamic 5-fold ornament, <i>The Mathematical Intelligencer</i> 31 (2009), 36–56.</p>
+    </div>
+  </div>
+  <div class="box" style="left:1330px;top:300px;width:400px;text-align:center">
+    <div data-qr style="background:#fff;padding:26px;border-radius:14px"></div>
+    <p class="small" style="margin-top:26px;line-height:1.3">Girih Circuit, our free book<br><span class="soft">reben80.github.io/girih-circuit</span></p>
+  </div>
+  <aside>Thank you. The code opens our free online book, where you can build rings and try to fill them yourself.
+Likely questions:
+- Does the result depend on the joint? Yes. It is for this joint only.
+- How do you know the computer is right? Separate programs gave the same counts.
+- Can a ring be filled in more than one way? Yes, often.
+- Our paper says that AI tools assisted with the work. If you want to say this in the talk, this is a good place.</aside>
+</section>

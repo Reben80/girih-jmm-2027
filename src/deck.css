@@ -1,0 +1,76 @@
+@font-face { font-family: Garamond; font-weight: 400 800; src: url(fonts/eb-garamond-latin-wght-normal.woff2); }
+@font-face { font-family: Garamond; font-weight: 400 800; font-style: italic; src: url(fonts/eb-garamond-latin-wght-italic.woff2); }
+@font-face { font-family: Garamond; font-weight: 400 800; src: url(fonts/eb-garamond-greek-wght-normal.woff2); unicode-range: U+0370-03FF; }
+@font-face { font-family: Garamond; font-weight: 400 800; font-style: italic; src: url(fonts/eb-garamond-greek-wght-italic.woff2); unicode-range: U+0370-03FF; }
+@font-face { font-family: Alegreya; font-weight: 400; src: url(fonts/alegreya-sans-latin-400-normal.woff2); }
+@font-face { font-family: Alegreya; font-weight: 500; src: url(fonts/alegreya-sans-latin-500-normal.woff2); }
+@font-face { font-family: Alegreya; font-weight: 700; src: url(fonts/alegreya-sans-latin-700-normal.woff2); }
+@font-face { font-family: Alegreya; font-weight: 400; src: url(fonts/alegreya-sans-greek-400-normal.woff2); unicode-range: U+0370-03FF; }
+@font-face { font-family: Alegreya; font-weight: 700; src: url(fonts/alegreya-sans-greek-700-normal.woff2); unicode-range: U+0370-03FF; }
+
+:root {
+  --ground: #f5f9fb; --ink: #0d1f3a; --soft: #4c607c; --navy: #15386b; --deep: #0d1f3a;
+  --link: #7f9dc0; --bow: #e3a93c; --bob: #2ba3a0; --hole: #dfeaf0; --rust: #c23b22; --pale: #cfe0ea;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #0d1f3a; overflow: hidden; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 0 0; }
+section { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); color: var(--ink); font: 400 42px/1.32 Alegreya, "Segoe UI", sans-serif; font-variant-numeric: lining-nums; visibility: hidden; opacity: 0; transition: opacity .35s, visibility 0s .35s; }
+section.on { visibility: visible; opacity: 1; transition: opacity .35s; }
+section.dark { background: var(--deep); color: #eaf2f7; --soft: #a9c1d6; }
+h1, h2 { font-family: Garamond, Georgia, serif; margin: 0; text-wrap: balance; }
+h2 { position: absolute; left: 110px; right: 110px; top: 72px; font-weight: 600; font-size: 80px; line-height: 1.05; letter-spacing: -.01em; }
+p { margin: 0 0 .7em; }
+p:last-child { margin-bottom: 0; }
+.math { font-family: Garamond, Georgia, serif; font-size: 1.06em; white-space: nowrap; }
+.math i, i.math { font-style: italic; }
+.soft { color: var(--soft); }
+.small { font-size: 32px; }
+.big { font-size: 58px; line-height: 1.2; }
+.num { font: 600 92px/1 Garamond, Georgia, serif; }
+b { font-weight: 700; }
+.bow { color: #96660a; } .bob { color: #11706e; } .rust { color: var(--rust); }
+.dark .bow { color: var(--bow); } .dark .bob { color: #6fd0cc; } .dark .rust { color: #ff9a80; }
+.box { position: absolute; }
+.box svg, svg.box { display: block; }
+.no { position: absolute; right: 48px; bottom: 30px; font-size: 24px; color: var(--soft); font-variant-numeric: tabular-nums; }
+.bleed > .no, .title > .no { display: none; }
+svg { overflow: visible; }
+svg text { font-family: Alegreya, "Segoe UI", sans-serif; fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+svg text.g { font-family: Garamond, Georgia, serif; font-style: italic; }
+svg [data-from], [data-from] { opacity: 0; transition: opacity .45s; }
+[data-from].in { opacity: 1; }
+.move { transition: transform 1.1s cubic-bezier(.3,0,.2,1); }
+.art svg { width: 100%; height: 100%; }
+
+/* title */
+.title .panel { position: absolute; left: 0; top: 0; bottom: 0; width: 1010px; background: #0f2a52; border-right: 10px solid var(--bow); padding: 150px 90px 0 110px; }
+.title .panel::after { content: ""; position: absolute; top: 0; bottom: 0; right: 14px; border-right: 3px solid var(--bow); }
+.title h1 { font-weight: 600; font-size: 116px; line-height: 1.02; letter-spacing: -.015em; color: #f8fbfd; }
+.title .who { color: #f8fbfd; margin-top: 96px; font-size: 44px; line-height: 1.25; }
+.title .who span { color: #a9c1d6; font-size: 36px; }
+.title .where { position: absolute; left: 110px; bottom: 84px; font-size: 32px; line-height: 1.35; color: #a9c1d6; }
+
+/* side-by-side panels */
+.grid { position: absolute; left: 110px; right: 110px; display: grid; gap: 40px; text-align: center; }
+.grid svg { width: 100%; }
+.cap { font-size: 38px; line-height: 1.25; margin-top: 18px; }
+
+/* census */
+table { position: absolute; left: 110px; width: 1700px; border-collapse: collapse; font-variant-numeric: lining-nums tabular-nums; font-size: 46px; }
+th, td { padding: 24px 18px 24px 0; text-align: right; border-bottom: 2px solid var(--pale); font-weight: 400; width: 128px; }
+th:first-child, td:first-child { text-align: left; width: 400px; font-size: 40px; }
+thead th { font-weight: 700; border-bottom: 4px solid var(--navy); }
+td.hit { color: #fff; background: var(--rust); font-weight: 700; }
+td.zero { color: #7d8ea5; }
+ol { margin: 0; padding-left: 1.1em; }
+li { margin-bottom: .55em; padding-left: .2em; }
+.refs { font-size: 29px; line-height: 1.35; }
+.refs p { margin-bottom: .55em; }
+
+@page { size: 1920px 1080px; margin: 0; }
+html.print, html.print body { height: auto; overflow: visible; background: none; }
+html.print #stage { position: static; transform: none !important; height: auto; }
+html.print section { position: relative; visibility: visible; opacity: 1; break-after: page; break-inside: avoid; }
+html.print * { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

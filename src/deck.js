@@ -1,0 +1,83 @@
+/* The slide engine: steps, keys, fitting to the screen, notes window, printing. */
+const stage = document.getElementById('stage'), slides = [...stage.querySelectorAll('section')], printing = /[?&]print/.test(location.search);
+const handlers = slides.map(() => []);
+let cur = -1, step = 0, notes = null, t0 = null, typed = '';
+
+for (const el of document.querySelectorAll('[data-art]')) {
+  const sym = document.getElementById('art-' + el.dataset.art);
+  el.setAttribute('viewBox', sym.getAttribute('viewBox'));
+  el.innerHTML = `<use href="#art-${el.dataset.art}"/>`;
+}
+for (const el of document.querySelectorAll('[data-gallery]')) {
+  const names = ['r11111', 'r12221222', 'r1313131313', 'r114115114115', 'r121333121333', 'r132223132223'];
+  el.innerHTML = names.map((n, i) => { const v = document.getElementById('art-' + n).getAttribute('viewBox'); return `<svg viewBox="${v}" class="box" style="left:${(i % 3) * 600 + 20}px;top:${Math.floor(i / 3) * 430}px;width:560px;height:415px"><use href="#art-${n}"/></svg>`; }).join('');
+}
+for (const el of document.querySelectorAll('[data-fig-each]')) EACH[el.dataset.figEach](el);
+for (const el of document.querySelectorAll('[data-fig]')) {
+  const h = FIG[el.dataset.fig](el);
+  if (h) handlers[slides.indexOf(el.closest('section'))].push(h);
+}
+slides.forEach((s, i) => s.insertAdjacentHTML('beforeend', `<div class="no">${i + 1}</div>`));
+
+const steps = i => +(slides[i].dataset.steps || 0);
+function apply(i, k, anim) {
+  for (const e of slides[i].querySelectorAll('[data-from]')) e.classList.toggle('in', +e.dataset.from <= k);
+  handlers[i].forEach(h => h(k, anim));
+}
+function show(i, k, anim) {
+  i = Math.max(0, Math.min(slides.length - 1, i));
+  if (cur >= 0 && i !== cur) slides[cur].classList.remove('on');
+  cur = i; step = Math.max(0, Math.min(steps(i), k));
+  slides[i].classList.add('on'); apply(i, step, anim);
+  try { history.replaceState(null, '', '#' + (i + 1)); } catch { /* not allowed for some local files */ }
+  updateNotes();
+}
+const next = () => { t0 ??= Date.now(); step < steps(cur) ? show(cur, step + 1, true) : cur < slides.length - 1 && show(cur + 1, 0); };
+const back = () => step > 0 ? show(cur, step - 1, false) : cur > 0 && show(cur - 1, steps(cur - 1), false);
+
+function key(e) {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key;
+  if (/^\d$/.test(k)) { typed += k; return; }
+  if (k === 'Enter' && typed) { show(+typed - 1, 0); typed = ''; e.preventDefault(); return; }
+  typed = '';
+  if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(k)) next();
+  else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(k)) back();
+  else if (k === 'Home') show(0, 0);
+  else if (k === 'End') show(slides.length - 1, 0);
+  else if (k === 'f' || k === 'F') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+  else if (k === 'n' || k === 'N') openNotes();
+  else return;
+  e.preventDefault();
+}
+function openNotes() {
+  notes = window.open('', 'girih-notes', 'width=900,height=700');
+  if (!notes) return;
+  notes.document.title = 'Speaker notes';
+  notes.document.body.innerHTML = `<style>body{margin:0;padding:28px 34px;font:26px/1.45 "Segoe UI",system-ui,sans-serif;color:#0d1f3a;background:#f5f9fb}header{display:flex;justify-content:space-between;font-size:22px;color:#4c607c;border-bottom:2px solid #cfe0ea;padding-bottom:12px}h1{font-size:32px;margin:22px 0 14px}p{margin:0 0 .6em;white-space:pre-line}footer{margin-top:26px;color:#4c607c;font-size:22px}</style><header><span id="a"></span><span id="b"></span></header><h1 id="h"></h1><p id="t"></p><footer id="x"></footer>`;
+  notes.onkeydown = key; updateNotes(); notes.focus();
+}
+const minutes = s => { const [m, x] = (s.dataset.min || '0:0').split(':'); return +m * 60 + +x; };
+const clock = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+const titleOf = i => slides[i]?.querySelector('h1,h2,p')?.textContent.trim() ?? 'end';
+function updateNotes() {
+  if (!notes || notes.closed) return;
+  const q = id => notes.document.getElementById(id);
+  q('a').textContent = `Slide ${cur + 1} of ${slides.length}` + (steps(cur) ? `, step ${step} of ${steps(cur)}` : '');
+  q('h').textContent = titleOf(cur); q('t').textContent = slides[cur].querySelector('aside').textContent.trim();
+  q('x').textContent = 'Next slide: ' + titleOf(cur + 1); tick();
+}
+function tick() {
+  if (!notes || notes.closed) return;
+  const plan = slides.slice(0, cur + 1).reduce((a, s) => a + minutes(s), 0);
+  notes.document.getElementById('b').textContent = `Time ${t0 ? clock((Date.now() - t0) / 1000) : '0:00'}. Leave this slide by ${clock(plan)}`;
+}
+setInterval(tick, 1000);
+
+if (printing) { document.documentElement.classList.add('print'); slides.forEach((s, i) => apply(i, steps(i), false)); }
+else {
+  const fit = () => { const k = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `scale(${k}) translate(-50%,-50%)`; };
+  addEventListener('resize', fit); fit(); addEventListener('keydown', key);
+  stage.addEventListener('click', e => { if (!e.target.closest('a')) e.clientX < innerWidth * .25 ? back() : next(); });
+  show((parseInt(location.hash.slice(1)) || 1) - 1, 0);
+}
