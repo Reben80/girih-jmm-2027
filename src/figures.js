@@ -91,6 +91,45 @@ const FIG = {
       `<g ${at(from(2))}>${text(center(R.hole), 'hole', 1, { style: 'font-weight:700' })}</g>`;
     view(svg, box(all(R)));
   },
+  puzzle(svg) {              // the audience fills a small ring; click a side to add a tile, click a tile to change it
+    const code = '112112', R = ringOf(code), msg = svg.closest('section').querySelector('[data-msg]');
+    const walls = [...R.decagons, ...R.links], n = R.hole.length, key = p => p.map(x => Math.round(x * 100)).join();
+    const edges = pts => pts.map((p, i) => [p, pts[(i + 1) % pts.length]]);
+    const parts = t => t.kind === 'decagon' ? [t.pts] : t.kind === 'bobbin' ? [t.pts] : halves(t.pts);
+    let placed = [], flash = null;
+    const open = () => {     // directed sides with empty space on the left
+      const all = [...edges(R.hole).map(e => [e, true]), ...placed.flatMap(t => edges(t.pts).map(([a, b]) => [[b, a], false]))];
+      const covered = new Set([...placed.flatMap(t => edges(t.pts)), ...edges(R.hole).map(([a, b]) => [b, a])].map(e => e.map(key).join('/')));
+      return all.map(a => a[0]).filter(e => !covered.has(e.map(key).join('/')));
+    };
+    const fits = t => ![...walls, ...placed].some(u => parts(t).some(a => parts(u).some(b => crosses(a, b))));
+    const put = ([a, b], first) => {
+      const d = Math.round(Math.atan2(b[1] - a[1], b[0] - a[0]) * 5 / Math.PI);
+      for (let o = first; o < 6; o++) { const t = { ...tile(o, d, a), side: [a, b], option: o }; if (fits(t)) { placed.push(t); return true; } }
+      return false;
+    };
+    const draw = () => {
+      const left = open();
+      svg.innerHTML = poly(R.hole, COLORS.hole, 0) + wall(R) + placed.map((t, i) => piece(t, .05, { 'data-i': i })).join('') +
+        left.map(([a, b]) => line(a, b, 'var(--rust)', .07)).join('') + (flash ? line(...flash, 'var(--rust)', .28) : '');
+      msg.textContent = !left.length ? 'Filled!' : flash ? 'No tile fits here.' : '';
+      msg.className = 'big ' + (flash ? 'rust' : 'bob');
+    };
+    svg.addEventListener('click', ev => {
+      ev.stopPropagation();  // a click here must not turn the slide
+      const q = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(svg.getScreenCTM().inverse()), p = [q.x, -q.y], i = ev.target.dataset?.i;
+      flash = null;
+      if (i !== undefined) { const [t] = placed.splice(+i, 1); put(t.side, t.option + 1); }
+      else {
+        const far = ([a, b]) => { const u = add(b, a, -1), v = add(p, a, -1), s = Math.max(0, Math.min(1, u[0] * v[0] + u[1] * v[1])); return Math.hypot(v[0] - s * u[0], v[1] - s * u[1]); };
+        const e = open().sort((x, y) => far(x) - far(y))[0];
+        if (e && far(e) < 1.2 && !put(e, 0)) flash = e;
+      }
+      draw();
+    });
+    view(svg, box(all(R)));
+    return s => { flash = null; placed = s ? fills(code).map(t => ({ ...t, side: [t.pts[0], t.pts[1]], option: t.kind === 'bowtie' ? 0 : 3 })) : []; draw(); };
+  },
   fill(svg) {
     const R = ringOf('1213312133'), T = byAngle(fills('1213312133'));
     svg.innerHTML = poly(R.hole, COLORS.hole, 0) + wall(R) + T.map((t, i) => piece(t, .05, from(1, i * .09))).join('');
@@ -226,6 +265,17 @@ const FIG = {
   },
   openring(svg) { const R = ringOf('121243121243'); svg.innerHTML = poly(R.hole, COLORS.hole, 0) + wall(R) + text(center(R.hole), '?', 3.4, { style: 'font-family:Garamond;fill:var(--rust);font-weight:600' }); view(svg, box(all(R))); },
 };
+/* A bowtie as two convex halves, whatever corner its list starts with. */
+function halves(p) {
+  const cross = i => { const a = add(p[i], p[mod(i - 1, 6)], -1), b = add(p[(i + 1) % 6], p[i], -1); return a[0] * b[1] - a[1] * b[0]; };
+  const k = [0, 1, 2].find(i => cross(i) < 0), at = i => p[(k + i) % 6];
+  return [[at(0), at(1), at(2), at(3)], [at(3), at(4), at(5), at(0)]];
+}
+/* Do two convex polygons (counterclockwise) share interior points? */
+function crosses(P, Q) {
+  const apart = (A, B) => A.some((a, i) => { const e = add(A[(i + 1) % A.length], a, -1); return B.every(b => e[0] * (b[1] - a[1]) - e[1] * (b[0] - a[0]) < 1e-6); });
+  return !apart(P, Q) && !apart(Q, P);
+}
 const view5 = (svg, b) => svg.setAttribute('viewBox', b.map(x => x.toFixed(5)).join(' '));
 function center(pts) { const b = box(pts, 0); return [b[0] + b[2] / 2, -b[1] - b[3] / 2]; }
 function byAngle(T) {
@@ -234,6 +284,27 @@ function byAngle(T) {
 }
 /* Figures made of several panels. */
 const EACH = {
+  history(el) {
+    const use = (x, y, w, n = 'field') => `<svg x="${x}" y="${y}" width="${w}" height="${w * .5625}" viewBox="0 0 2480 1395"><use href="#art-${n}"/></svg>`;
+    const cut = (d, inside, line = '#15386b') => { const id = 'c' + ids++; return `<clipPath id="${id}"><path d="${d}"/></clipPath><path d="${d}" fill="#15386b"/><g clip-path="url(#${id})">${inside}</g><path d="${d}" fill="none" stroke="${line}" stroke-width="5" stroke-linejoin="round"/>`; };
+    const tower = cut('M58 250V84H182V250Z', use(-90, 60, 430)) + '<path d="M50 84L120 14L190 84Z" fill="#7f9dc0" stroke="#15386b" stroke-width="5" stroke-linejoin="round"/><path d="M40 250H200" stroke="#15386b" stroke-width="8"/>' +
+      '<path d="M99 84V250M141 84V250" stroke="#15386b" stroke-width="5"/>';
+    const arch = '<path d="M14 250V22H226V250Z" fill="#15386b"/>' + cut('M44 250V130C44 84 84 62 120 40C156 62 196 84 196 130V250Z', use(-260, -40, 760), '#e3a93c');
+    const scroll = cut('M24 62H216V202H24Z', use(-70, 25, 400)) + [16, 224].map(x => `<rect x="${x - 13}" y="44" width="26" height="176" rx="13" fill="#e3a93c" stroke="#15386b" stroke-width="5"/>`).join('');
+    const penrose = () => {  // Robinson triangles, cut four times
+      let T = [...Array(10).keys()].map(i => { let b = dir(i - .5), c = dir(i + .5); if (i % 2) [b, c] = [c, b]; return [0, [0, 0], b, c]; });
+      const q = (a, b) => add(a, add(b, a, -1), 1 / TAU);
+      for (let k = 0; k < 4; k++) T = T.flatMap(([t, a, b, c]) => { if (!t) { const p = q(a, b); return [[0, c, p, b], [1, p, c, a]]; } const u = q(b, a), v = q(b, c); return [[1, v, c, a], [1, u, v, b], [0, v, u, a]]; });
+      return `<g transform="translate(120 135) scale(112)">${T.map(([t, a, b, c]) => { const l = t ? 'var(--bow)' : 'var(--navy)', g = p => f(p[0]) + ' ' + f(-p[1]); return `<path d="M${g(a)}L${g(b)}L${g(c)}Z" fill="${l}" stroke="${l}" stroke-width=".006"/><path d="M${g(c)}L${g(a)}L${g(b)}" fill="none" stroke="#fff" stroke-width=".014" stroke-linejoin="round"/>`; }).join('')}</g>`;
+    };
+    const walk = (dirs, z) => dirs.slice(0, -1).reduce((p, d) => [...p, add(p.at(-1), dir(d))], [z]);
+    const five = `<g transform="translate(120 135) scale(37)">${piece(decagon([-1.3, 1.25]), .05)}${poly(walk([0, 2, 4, 6, 8], [1.05, .75]), '#7fc3cf', .05)}${piece(tile(3, 0, [-2.2, -2.55]), .05)}${poly(walk([0, 2, 5, 7], [-.15, -2.15]), '#c23b22', .05)}${piece(tile(0, 0, [1.75, -2.55]), .05)}</g>`;
+    const R = ringOf('11111'), b = box(all(R), .1), k = 232 / Math.max(b[2], b[3]);
+    const dewar = `<g transform="translate(${f(120 - k * (b[0] + b[2] / 2))} ${f(135 - k * (b[1] + b[3] / 2))}) scale(${f(k)})">${wall(R, .07)}${fills('11111').map(t => piece(t, .07)).join('')}</g>`;
+    el.innerHTML = [[0, tower, '1197', 'A ten-sided tomb tower in Maragha, Iran, covered with pentagons and decagons'], [0, arch, '1453', 'Darb-i Imam shrine, Isfahan: a small pattern inside a large one'], [0, scroll, 'about 1500', 'The Topkapi Scroll: a pattern book, 29.5 meters long, 114 patterns'],
+      [1, penrose(), '1970s', 'Roger Penrose: two tiles whose pattern never repeats'], [2, five, '2007', 'Lu and Steinhardt: five tiles behind many old patterns'], [2, dewar, '2009', 'Robert Dewar: can we fill every ring of decagons?']]
+      .map(([s, pic, year, t]) => `<div class="stop" data-from="${s}"><svg viewBox="0 0 240 270" style="height:310px;overflow:visible">${pic}</svg><b>${year}</b><p>${t}</p></div>`).join('');
+  },
   six(el) {
     const a = S36 / TAU, dx = (7 - 4 * TAU) / 2, low = decagon([0, -RHO]), up = decagon([dx, a + RHO]);
     for (let o = 0; o < 6; o++) {

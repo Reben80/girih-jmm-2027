@@ -22,6 +22,7 @@ slides.forEach((s, i) => s.insertAdjacentHTML('beforeend', `<div class="no">${i 
 const steps = i => +(slides[i].dataset.steps || 0);
 function apply(i, k, anim) {
   for (const e of slides[i].querySelectorAll('[data-from]')) e.classList.toggle('in', +e.dataset.from <= k);
+  for (const e of slides[i].querySelectorAll('[data-until]')) e.classList.toggle('out', k > +e.dataset.until);
   handlers[i].forEach(h => h(k, anim));
 }
 function show(i, k, anim) {

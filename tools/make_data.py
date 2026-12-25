@@ -1,6 +1,6 @@
 """Recompute everything the pictures use: src/data.json, src/pattern.json and src/art/*.svg.
 
-Needs g++. The three C++ programs list the rings, fill them and record the failed search on slide 16.
+Needs g++. The three C++ programs list the rings, fill them and record the failed search shown in the talk.
 Usage: python tools/make_data.py
 """
 import cmath, json, math, pathlib, re, subprocess, tempfile

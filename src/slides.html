@@ -14,15 +14,34 @@ The talk is about one simple question on tiles from Islamic geometric art. The q
   <div class="box art" style="inset:0"><svg data-art="field" preserveAspectRatio="xMidYMid slice"></svg></div>
   <svg class="box" data-fig="under" style="inset:0;width:1920px;height:1080px"></svg>
   <div class="box" style="left:0;right:0;bottom:0;padding:30px 110px 34px;background:#0f2a52;color:#eaf2f7;border-top:8px solid var(--bow)">
-    <p class="big" style="font-family:Garamond,Georgia,serif;font-weight:600;margin:0">A girih pattern can hide a simple tiling</p>
-    <p style="margin:6px 0 0;color:#c4d6e4;font-size:36px">The bands always cross at the middle of a tile side. (Lu and Steinhardt, 2007)</p>
+    <div style="display:grid">
+      <div data-until="0" style="grid-area:1/1"><p class="big" style="font-family:Garamond,Georgia,serif;font-weight:600;margin:0">How would you draw this without a computer?</p>
+      <p style="margin:6px 0 0;color:#c4d6e4;font-size:36px">"Girih" is the Persian word for knot.</p></div>
+      <div data-from="1" style="grid-area:1/1"><p class="big" style="font-family:Garamond,Georgia,serif;font-weight:600;margin:0">One answer: hide a simple tiling under it</p>
+      <p style="margin:6px 0 0;color:#c4d6e4;font-size:36px">The bands always cross at the middle of a tile side. (Lu and Steinhardt, 2007)</p></div>
+    </div>
   </div>
   <aside>This is a girih pattern: interlaced bands with stars. "Girih" is the Persian word for knot.
-NEXT: under the bands there is a tiling. The bands cross at the middle of each tile side, so the tiles carry the whole pattern.
-Lu and Steinhardt wrote about these tiles in Science in 2007. We drew this pattern ourselves with a small program.</aside>
+ASK THE AUDIENCE: how would you draw this without a computer? Wait for one or two answers. Most people say "ruler and compass".
+NEXT: here is another way. Under the bands there is a tiling. The bands cross at the middle of each tile side, so the tiles carry the whole pattern.
+Lu and Steinhardt proposed in 2007 that artisans worked with such tiles by about the year 1200. Scholars still discuss how much the artisans used them.
+We drew this pattern ourselves with a small program.</aside>
 </section>
 
-<section data-min="1:00">
+<section data-steps="2" data-min="1:30">
+  <h2>The patterns are 800 years old. The question is new.</h2>
+  <div data-fig-each="history" class="grid" style="top:270px;left:90px;right:90px;grid-template-columns:repeat(6,1fr);gap:26px"></div>
+  <p class="box soft small" style="left:110px;right:110px;bottom:58px">The drawings are ours. They are not copies of the buildings or of the scroll.</p>
+  <aside>Three old stops first.
+1197: the Gunbad-i Kabud, a tomb tower with ten sides in Maragha, Iran. Its walls are covered with pentagons and decagons.
+1453: the Darb-i Imam shrine in Isfahan. It has a large pattern, and a small pattern of the same kind inside it.
+About 1500: the Topkapi Scroll, now in Istanbul. It is a pattern book of builders, 29.5 meters long, with 114 patterns.
+NEXT: in the 1970s Roger Penrose found two tiles that cover the plane but never repeat.
+NEXT: in 2007 Lu and Steinhardt connected the two stories: many old patterns can be built from five tiles, and the shrine in Isfahan comes close to a Penrose pattern. Be careful here: how much the artisans knew is still discussed.
+Two years later Robert Dewar took these tiles to the classroom and asked about rings. This is our starting point.</aside>
+</section>
+
+<section data-min="0:45">
   <h2>We use three of the five girih tiles</h2>
   <svg class="box" data-fig="tiles" style="left:110px;top:235px;width:1700px;height:560px"></svg>
   <p class="box big" style="left:110px;right:110px;bottom:92px">Every side has length 1. Every corner is 72°, 144° or 216°.</p>
@@ -42,7 +61,7 @@ NEXT: the distance between the centers is tau plus 2. The golden ratio is alread
 This is how we read the joint in Robert Dewar's 2009 drawing.</aside>
 </section>
 
-<section data-steps="2" data-min="1:00">
+<section data-steps="2" data-min="0:45">
   <h2>Close the chain and you get a circuit</h2>
   <svg class="box" data-fig="chain" style="left:60px;top:190px;width:1080px;height:850px"></svg>
   <div class="box" style="left:1190px;width:620px;top:380px">
@@ -53,20 +72,33 @@ This is how we read the joint in Robert Dewar's 2009 drawing.</aside>
 NEXT: the light area in the middle is the hole. The whole talk is about this hole.</aside>
 </section>
 
-<section data-steps="1" data-min="1:15">
+<section data-steps="1" data-min="1:30">
+  <h2>Can you fill this hole?</h2>
+  <svg class="box" data-fig="puzzle" style="left:60px;top:190px;width:1080px;height:850px;cursor:pointer"></svg>
+  <div class="box" style="left:1190px;width:640px;top:330px">
+    <p>Use only <b class="bow">bowties</b> and <b class="bob">bobbins</b>. No gaps and no overlaps.</p>
+    <p class="soft" data-until="0">Click near a side to place a tile. Click a tile to change it.</p>
+    <p class="big" data-msg style="min-height:2.5em"></p>
+  </div>
+  <aside>Let the audience solve this one. ASK: which tile goes here, a bowtie or a bobbin?
+Click near a side of the hole to place a tile. Click a tile to change it. After the last choice the tile goes away.
+If you get stuck, say so: "No tile fits here, so an earlier tile was wrong." This is exactly how our computer search works later.
+NEXT: shows a solution, if you have no time. (Use the arrow key. A click on the picture places tiles.)</aside>
+</section>
+
+<section data-steps="1" data-min="0:45">
   <h2>Can the hole always be filled?</h2>
   <svg class="box" data-fig="fill" style="left:60px;top:190px;width:1080px;height:850px"></svg>
   <div class="box" style="left:1190px;width:640px;top:340px">
-    <p>Use only <b class="bow">bowties</b> and <b class="bob">bobbins</b>. No gaps and no overlaps.</p>
     <p>This is a question of Robert Dewar (2009), who drew many circuits with filled holes.</p>
     <p data-from="1" style="transition-delay:1.6s">Here the answer is yes. Is it yes for <i>every</i> circuit?</p>
   </div>
-  <aside>The rule of the game: fill the hole with bowties and bobbins only.
+  <aside>We filled a small one. Now a larger one, and then the real question.
 The question comes from Robert Dewar's 2009 article in Symmetry: Culture and Science.
-NEXT: for this ring it works. Ask the audience: who thinks it always works? Raise your hand.</aside>
+NEXT: for this ring it works. ASK THE AUDIENCE: who thinks it always works? Raise your hand. Remember the vote, you will need it at the ring of 14.</aside>
 </section>
 
-<section data-min="1:00">
+<section data-min="0:30">
   <h2>Which rings count?</h2>
   <div class="grid" style="top:215px;grid-template-columns:repeat(3,1fr)">
     <div><svg data-fig="ok" style="height:560px"></svg><p class="cap"><b>Allowed</b><br>Pieces meet only at the joints.</p></div>
@@ -78,7 +110,7 @@ Middle: the chain closes, but two parts of it lie on top of each other.
 Right: two connectors touch on the same decagon. Dewar's rule forbids this too.</aside>
 </section>
 
-<section data-steps="1" data-min="1:00">
+<section data-steps="1" data-min="0:45">
   <h2>A ring is a short list of numbers</h2>
   <svg class="box" data-fig="code" style="left:60px;top:190px;width:1080px;height:850px"></svg>
   <div class="box" style="left:1190px;width:640px;top:330px">
@@ -92,7 +124,7 @@ NEXT: this list tells us everything about the ring. We can build the ring again 
 The sum must be 3n minus 10, because the ring turns once around. So for each n there are finitely many lists, and a computer can go through all of them.</aside>
 </section>
 
-<section data-steps="2" data-min="1:15">
+<section data-steps="2" data-min="1:00">
   <h2>The golden ratio counts the tiles for us</h2>
   <svg class="box" data-fig="areas" style="left:110px;top:235px;width:1700px;height:500px"></svg>
   <div class="box" style="left:110px;right:110px;bottom:84px">
@@ -104,7 +136,7 @@ NEXT: the smallest ring has 5 decagons. Its hole has the area 1 plus 3 tau, so o
 NEXT: because tau is irrational, there is only one possible pair of numbers. So the area of the hole tells us exactly how many tiles of each kind we need, before we try anything.</aside>
 </section>
 
-<section class="bleed dark" data-steps="1" data-min="1:15">
+<section class="bleed dark" data-steps="1" data-min="0:45">
   <svg class="box" data-fig="wall" style="left:60px;top:36px;width:1800px;height:876px"></svg>
   <h2 style="top:auto;bottom:62px;font-size:72px">All 117 rings with 5 to 11 decagons can be filled</h2>
   <aside>Here are all of them. Every allowed ring from 5 to 11 decagons, up to rotation and reflection. There are 117.
@@ -112,7 +144,7 @@ NEXT: and every one of them can be filled. Give the audience a moment to look.
 It is natural to believe that it always works. (Pause.)</aside>
 </section>
 
-<section data-steps="2" data-min="1:15">
+<section data-steps="2" data-min="1:00">
   <h2>Then we met this ring of 14</h2>
   <svg class="box" data-fig="r14" style="left:60px;top:190px;width:1130px;height:850px"></svg>
   <div class="box" style="left:1250px;width:570px;top:270px">
@@ -158,7 +190,7 @@ NEXT: so Q is strictly inside the tile. But Q is on the decagon, so the tile and
 If someone asks about the bowtie: we use only its lower half, which is convex.</aside>
 </section>
 
-<section data-steps="3" data-min="1:00">
+<section data-steps="3" data-min="0:45">
   <h2>The same trap works in longer rings</h2>
   <svg class="box" data-fig="family" style="left:110px;top:200px;width:1700px;height:690px"></svg>
   <p class="box" style="left:110px;right:110px;bottom:72px"><span data-from="3">Add two decagons and the narrow place stays. So <b>every size from 14 up</b> has a ring that cannot be filled.</span></p>
@@ -168,7 +200,7 @@ NEXT three times. Each step adds two decagons, one above and one below.
 So for every number from 14 up, there is a ring that cannot be filled. This is also proved by hand.</aside>
 </section>
 
-<section data-steps="1" data-min="1:15">
+<section data-steps="1" data-min="1:00">
   <h2>What about 12 and 13? We ask a computer</h2>
   <svg class="box" data-fig="search" style="left:60px;top:190px;width:1060px;height:850px"></svg>
   <div class="box" style="left:1190px;width:640px;top:250px">
@@ -185,7 +217,7 @@ NEXT: this plays the real search, step by step, on a ring of 12 decagons. It tak
 At the end every path is dead. So this ring of 12 cannot be filled. The computer checked everything, but it does not give us a short reason.</aside>
 </section>
 
-<section data-min="1:15">
+<section data-min="1:00">
   <h2>The first failures come at 12</h2>
   <table style="top:270px">
     <thead><tr><th>Decagons</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th></tr></thead>
@@ -201,7 +233,7 @@ At the end every path is dead. So this ring of 12 cannot be filled. The computer
 Failures are rare. If you try rings by hand, you will probably never meet one. This is why the question is hard to answer with paper tiles only.</aside>
 </section>
 
-<section data-min="1:00">
+<section data-min="0:45">
   <h2>Three rings of 12 cannot be filled</h2>
   <div class="grid" data-fig-each="three" style="top:225px;grid-template-columns:repeat(3,1fr)"></div>
   <p class="box" style="left:110px;right:110px;bottom:72px">Here no single side is blocked: every side of the hole accepts at least 4 placements. The only proof we know is the <b>computer search</b>.</p>
@@ -269,6 +301,7 @@ Three: if we allow one more tile, for example the pentagon, can we always fill?<
     <div class="refs soft" style="margin-top:64px">
       <p>R. E. Dewar, Islamic girih tiles in their own right as a history lesson and design exercise in the classroom, <i>Symmetry: Culture and Science</i> 20 (2009), 201–216.</p>
       <p>P. J. Lu and P. J. Steinhardt, Decagonal and quasi-crystalline tilings in medieval Islamic architecture, <i>Science</i> 315 (2007), 1106–1110.</p>
+      <p>G. Necipoğlu, <i>The Topkapı Scroll: Geometry and Ornament in Islamic Architecture</i>, Getty Center, 1995.</p>
       <p>P. R. Cromwell, The search for quasi-periodicity in Islamic 5-fold ornament, <i>The Mathematical Intelligencer</i> 31 (2009), 36–56.</p>
     </div>
   </div>
