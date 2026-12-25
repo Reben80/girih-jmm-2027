@@ -300,12 +300,12 @@ So for every number from 14 up, there is a ring that cannot be filled. This is a
       <li>Try each tile that fits.</li>
       <li>If some side has no tile, go back.</li>
     </ol>
-    <p data-from="1" style="margin-top:46px"><span class="num" data-count>0</span><br>tiles tried</p>
-    <p data-from="1" class="rust" data-verdict><b>Every path ends. No filling exists.</b></p>
+    <p data-from="1" style="margin-top:46px"><span class="num" data-count>0</span><br>steps: one tile placed in each</p>
+    <p data-from="1" class="rust" data-verdict><b>Every case is covered. No filling exists.</b></p>
   </div>
   <aside>For smaller rings our trap does not appear, so we search all possibilities. This is called backtracking.
 NEXT: this plays the real search, step by step, on a ring of 12 decagons. It takes about 15 seconds. You see tiles go in and come out again.
-At the end every path is dead. So this ring of 12 cannot be filled. The computer checked everything, but it does not give us a short reason.</aside>
+At the end every path is dead. The number 344 counts the steps of this search, not all arrangements of tiles. Nothing is missed: some tile must cover the chosen side, and we try every tile that fits there. Another order of steps gives another number, but the same answer. So this ring of 12 cannot be filled. The computer checked everything, but it does not give us a short reason.</aside>
 </section>
 
 <section data-min="1:00">
