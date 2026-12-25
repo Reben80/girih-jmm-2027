@@ -4,7 +4,7 @@ Taken from the cover script of the book "Girih Circuit".
 """
 from collections import defaultdict
 from pathlib import Path
-import cmath,math,random,sys,time
+import cmath,math,random,re,sys,time
 Z=[cmath.exp(1j*math.pi*k/5) for k in range(10)]
 DE=list(range(10));BT=[0,3,2,5,8,7];BB=[0,3,4,5,8,9]
 W={'d':DE,'t':BT,'b':BB}
@@ -157,3 +157,12 @@ def art(tiles,box,st,S=100):
     for h,c,w in((e,st['ink'],W+2*O),(e+.02,B,W)):
         o.append(f'<path d="{"".join(path([m-u/abs(u)*h,m+u/abs(u)*h],False) for m,u in cr.values())}" fill="none" stroke="{c}" stroke-width="{ws(w)}"/>')
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {(x1-x0)*S:.0f} {(y1-y0)*S:.0f}">'+''.join(o)+'</svg>'
+def lines(tiles,box,W,S=100):
+    """Only the center lines of the bands, in the current text color."""
+    x0,y0,x1,y1=box;st=look(SUNSET,0j,1);svg=art(tiles,box,st,S)
+    d=re.search(r'<path d="([^"]+)" fill="none" stroke-linejoin="miter"',svg)[1]
+    return svg[:svg.index('>')+1]+f'<path d="{d}" fill="none" stroke="currentColor" stroke-width="{W*S:.1f}" stroke-linejoin="round" stroke-linecap="round"/></svg>'
+def outlines(tiles,box,W,S=100):
+    x0,y0,x1,y1=box
+    d=''.join('M'+'L'.join(f'{(z.real-x0)*S:.1f} {(y1-z.imag)*S:.1f}' for z in p)+'Z' for _,p in tiles)
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {(x1-x0)*S:.0f} {(y1-y0)*S:.0f}"><path d="{d}" fill="none" stroke="currentColor" stroke-width="{W*S:.1f}" stroke-dasharray="1 {W*S*1.9:.1f}" stroke-linecap="round"/></svg>'

@@ -20,21 +20,22 @@ for (const el of document.querySelectorAll('[data-fig]')) {
 slides.forEach((s, i) => s.insertAdjacentHTML('beforeend', `<div class="no">${i + 1}</div>`));
 
 const steps = i => +(slides[i].dataset.steps || 0);
-function apply(i, k, anim) {
+function apply(i, k, anim, entering) {
   for (const e of slides[i].querySelectorAll('[data-from]')) e.classList.toggle('in', +e.dataset.from <= k);
   for (const e of slides[i].querySelectorAll('[data-until]')) e.classList.toggle('out', k > +e.dataset.until);
-  handlers[i].forEach(h => h(k, anim));
+  handlers[i].forEach(h => h(k, anim, entering));
 }
-function show(i, k, anim) {
+function show(i, k, anim, back) {
   i = Math.max(0, Math.min(slides.length - 1, i));
   if (cur >= 0 && i !== cur) slides[cur].classList.remove('on');
+  const entering = i !== cur && !back;
   cur = i; step = Math.max(0, Math.min(steps(i), k));
-  slides[i].classList.add('on'); apply(i, step, anim);
+  slides[i].classList.add('on'); apply(i, step, anim, entering);
   try { history.replaceState(null, '', '#' + (i + 1)); } catch { /* not allowed for some local files */ }
   updateNotes();
 }
 const next = () => { t0 ??= Date.now(); step < steps(cur) ? show(cur, step + 1, true) : cur < slides.length - 1 && show(cur + 1, 0); };
-const back = () => step > 0 ? show(cur, step - 1, false) : cur > 0 && show(cur - 1, steps(cur - 1), false);
+const back = () => step > 0 ? show(cur, step - 1, false) : cur > 0 && show(cur - 1, steps(cur - 1), false, true);
 
 function key(e) {
   if (e.ctrlKey || e.metaKey || e.altKey) return;

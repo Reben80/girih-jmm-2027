@@ -166,19 +166,8 @@ const FIG = {
       `<g ${at(from(1))}>` + R.links.map(t => piece(q(t), .035)).join('') + R.decagons.map(t => piece(q(t), .035)).join('') + byAngle(fills('11111')).map(t => piece(q(t), .035)).join('') + '</g>';
     view(svg, [-1.6, -2.55, 14.2, 4.6]);
   },
-  wall(svg) {
-    const L = [];
-    for (let n = 5; n <= 11; n++) for (const g in DATA.fills[n]) L.push(g);
-    if (L.length !== 117) throw Error(L.length + ' rings');
-    const cols = 18, w = 100, h = 125, rows = Math.ceil(L.length / cols);
-    svg.innerHTML = L.map((g, i) => {
-      const R = ringOf(g), b = box(all(R), 0), k = Math.min(92 / b[2], 116 / b[3]) , r = Math.floor(i / cols), last = r === rows - 1 ? (cols - L.length % cols) % cols * w / 2 : 0;
-      const x = (i % cols + .5) * w + last - k * (b[0] + b[2] / 2), y = (r + .5) * h - k * (b[1] + b[3] / 2);
-      const pl = (t, c) => poly(t.pts, c, .1).replace('#fff', '#0d1140');
-      return `<g transform="translate(${f(x)} ${f(y)}) scale(${f(k)})">${R.links.map(t => pl(t, '#5560a8')).join('')}${R.decagons.map(t => pl(t, '#a3b0ea')).join('')}<g ${at(from(1, i * .012))}>${fills(g).map(t => pl(t, COLORS[t.kind])).join('')}</g></g>`;
-    }).join('');
-    view(svg, [0, 0, cols * w, rows * h]);
-  },
+  wall(svg) { return ringGrid(svg, [5, 6, 7, 8, 9, 10, 11].flatMap(n => Object.keys(DATA.fills[n])), 1800, 876, false); },
+  size(svg) { return ringGrid(svg, Object.keys(DATA.fills[svg.dataset.n]), 1230, 980, true); },
   r14(svg) { const R = ring(H14); svg.innerHTML = poly(R.hole, COLORS.hole, 0) + wall(R); view(svg, box(all(R))); },
   heap(svg) {
     let s = '';
@@ -276,6 +265,25 @@ function crosses(P, Q) {
   const apart = (A, B) => A.some((a, i) => { const e = add(A[(i + 1) % A.length], a, -1); return B.every(b => e[0] * (b[1] - a[1]) - e[1] * (b[0] - a[0]) < 1e-6); });
   return !apart(P, Q) && !apart(Q, P);
 }
+/* Rings in a grid. They appear empty and fill by themselves a moment later. */
+function ringGrid(svg, codes, W, H, same) {
+  const rings = codes.map(g => [g, ringOf(g)]).map(([g, R]) => [g, R, box(all(R), .25)]), N = rings.length;
+  const bw = Math.max(...rings.map(r => r[2][2])), bh = Math.max(...rings.map(r => r[2][3]));
+  let best = [0];
+  for (let c = 1; c <= N; c++) { const rows = Math.ceil(N / c), k = Math.min(W / c / bw, H / rows / bh); if (k > best[0]) best = [k, c, rows]; }
+  const [, cols, rows] = same ? best : [0, 18, 7], w = W / cols, h = H / rows, line = N < 9 ? .06 : .1;
+  const pl = (t, c) => poly(t.pts, c, line).replace('#fff', '#0d1140');
+  svg.innerHTML = rings.map(([g, R, b], i) => {
+    const k = same ? best[0] * .97 : Math.min(w * .94 / b[2], h * .95 / b[3]), row = Math.floor(i / cols), shift = row === rows - 1 ? (rows * cols - N) * w / 2 : 0;
+    const x = (i % cols + .5) * w + shift - k * (b[0] + b[2] / 2), y = (row + .5) * h - k * (b[1] + b[3] / 2), T = byAngle(fills(g));
+    return `<g transform="translate(${f(x)} ${f(y)}) scale(${k.toFixed(4)})">${R.links.map(t => pl(t, '#5560a8')).join('')}${R.decagons.map(t => pl(t, '#a3b0ea')).join('')}` +
+      (N < 9 ? T.map((t, n) => `<g class="late" style="transition-delay:${f(n * .8 / T.length)}s">${pl(t, COLORS[t.kind])}</g>`).join('') : `<g class="late" style="transition-delay:${f(i * .9 / N)}s">${T.map(t => pl(t, COLORS[t.kind])).join('')}</g>`) + '</g>';
+  }).join('');
+  view(svg, [0, 0, W, H]);
+  const set = on => svg.classList.toggle('filled', on);
+  let timer;
+  return (k, anim, entering) => { clearTimeout(timer); if (!entering) return set(true); set(false); timer = setTimeout(() => set(true), 700); };
+}
 const view5 = (svg, b) => svg.setAttribute('viewBox', b.map(x => x.toFixed(5)).join(' '));
 function center(pts) { const b = box(pts, 0); return [b[0] + b[2] / 2, -b[1] - b[3] / 2]; }
 function byAngle(T) {
@@ -285,12 +293,12 @@ function byAngle(T) {
 /* Figures made of several panels. */
 const EACH = {
   history(el) {
-    const use = (x, y, w, n = 'field') => `<svg x="${x}" y="${y}" width="${w}" height="${w * .5625}" viewBox="0 0 2480 1395"><use href="#art-${n}"/></svg>`;
-    const cut = (d, inside, line = '#1e2a78') => { const id = 'c' + ids++; return `<clipPath id="${id}"><path d="${d}"/></clipPath><path d="${d}" fill="#1e2a78"/><g clip-path="url(#${id})">${inside}</g><path d="${d}" fill="none" stroke="${line}" stroke-width="5" stroke-linejoin="round"/>`; };
-    const tower = cut('M58 250V84H182V250Z', use(-90, 60, 430)) + '<path d="M50 84L120 14L190 84Z" fill="#8f9fd6" stroke="#1e2a78" stroke-width="5" stroke-linejoin="round"/><path d="M40 250H200" stroke="#1e2a78" stroke-width="8"/>' +
-      '<path d="M99 84V250M141 84V250" stroke="#1e2a78" stroke-width="5"/>';
-    const arch = '<path d="M14 250V22H226V250Z" fill="#1e2a78"/>' + cut('M44 250V130C44 84 84 62 120 40C156 62 196 84 196 130V250Z', use(-260, -40, 760), '#ffae35');
-    const scroll = cut('M24 62H216V202H24Z', use(-70, 25, 400)) + [16, 224].map(x => `<rect x="${x - 13}" y="44" width="26" height="176" rx="13" fill="#ffae35" stroke="#1e2a78" stroke-width="5"/>`).join('');
+    const field = (x, y, w, n) => `<svg x="${x}" y="${y}" width="${w}" height="${w * .5625}" viewBox="0 0 2480 1395"><use href="#art-${n}"/></svg>`;
+    const patch = inside => { const id = 'c' + ids++; return `<clipPath id="${id}"><circle cx="120" cy="135" r="112"/></clipPath><g clip-path="url(#${id})">${inside}</g>`; };
+    const about = (w, n) => field(120 - w / 2, 135 - w * .5625 / 2, w, n);          // centered on the middle star
+    const tower = patch(`<rect width="240" height="270" fill="#1e2a78"/><g style="color:#fff">${about(640, 'lines')}</g>`);
+    const shrine = patch(`<rect width="240" height="270" fill="#12a5a0"/><g style="color:#d9fffb">${about(330, 'lines')}</g><g style="color:#0d1140">${about(1240, 'lines')}</g><g style="color:#ffae35">${about(1240, 'thin')}</g>`);
+    const scroll = patch(`<rect width="240" height="270" fill="#fff"/><g style="color:#d92d4c">${about(800, 'tiles')}</g><g style="color:#0d1140">${about(800, 'thin')}</g>`) + '<circle cx="120" cy="135" r="111" fill="none" stroke="#0d1140" stroke-width="2"/>';
     const penrose = () => {  // Robinson triangles, cut four times
       let T = [...Array(10).keys()].map(i => { let b = dir(i - .5), c = dir(i + .5); if (i % 2) [b, c] = [c, b]; return [0, [0, 0], b, c]; });
       const q = (a, b) => add(a, add(b, a, -1), 1 / TAU);
@@ -301,9 +309,13 @@ const EACH = {
     const five = `<g transform="translate(120 135) scale(37)">${piece(decagon([-1.3, 1.25]), .05)}${poly(walk([0, 2, 4, 6, 8], [1.05, .75]), '#5ac8fa', .05)}${piece(tile(3, 0, [-2.2, -2.55]), .05)}${poly(walk([0, 2, 5, 7], [-.15, -2.15]), '#d92d4c', .05)}${piece(tile(0, 0, [1.75, -2.55]), .05)}</g>`;
     const R = ringOf('11111'), b = box(all(R), .1), k = 232 / Math.max(b[2], b[3]);
     const dewar = `<g transform="translate(${f(120 - k * (b[0] + b[2] / 2))} ${f(135 - k * (b[1] + b[3] / 2))}) scale(${f(k)})">${wall(R, .07)}${fills('11111').map(t => piece(t, .07)).join('')}</g>`;
-    el.innerHTML = [[0, tower, '1197', 'A ten-sided tomb tower in Maragha, Iran, covered with pentagons and decagons'], [0, arch, '1453', 'Darb-i Imam shrine, Isfahan: a small pattern inside a large one'], [0, scroll, 'about 1500', 'The Topkapi Scroll: a pattern book, 29.5 meters long, 114 patterns'],
-      [1, penrose(), '1970s', 'Roger Penrose: two tiles whose pattern never repeats'], [2, five, '2007', 'Lu and Steinhardt: five tiles behind many old patterns'], [2, dewar, '2009', 'Robert Dewar: can we fill every ring of decagons?']]
-      .map(([s, pic, year, t]) => `<div class="stop" data-from="${s}"><svg viewBox="0 0 240 270" style="height:310px;overflow:visible">${pic}</svg><b>${year}</b><p>${t}</p></div>`).join('');
+    el.innerHTML = [[0, tower, '1197', 'Maragha, Iran', 'A ten-sided tomb tower, covered with pentagons and decagons.'],
+      [0, shrine, '1453', 'Isfahan, Iran', 'The Darb-i Imam shrine puts a small pattern inside a large one.'],
+      [0, scroll, 'about 1500', 'Topkapi Scroll', 'A pattern book for builders: 114 patterns on 29.5 meters.'],
+      [1, penrose(), '1970s', 'Roger Penrose', 'Two tiles cover the plane, but the pattern never repeats.'],
+      [2, five, '2007', 'Lu and Steinhardt', 'Five girih tiles can build many of the old patterns.'],
+      [2, dewar, '2009', 'Robert Dewar', 'Brings the tiles to the classroom and asks about rings.']]
+      .map(([s, pic, year, who, t]) => `<div class="stop" data-from="${s}"><svg viewBox="0 0 240 270" style="height:310px;overflow:visible">${pic}</svg><b>${year}</b><p><strong>${who}</strong><br>${t}</p></div>`).join('');
   },
   six(el) {
     const a = S36 / TAU, dx = (7 - 4 * TAU) / 2, low = decagon([0, -RHO]), up = decagon([dx, a + RHO]);

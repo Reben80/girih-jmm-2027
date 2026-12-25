@@ -13,7 +13,7 @@ Slides for the talk by Rebin Muhammad and Alexandra Veremeychik at the SIGMAA Sp
 | Left arrow | back |
 | F | full screen |
 | N | speaker notes in a second window, with a clock |
-| 18 then Enter | go to slide 18 |
+| 25 then Enter | go to slide 25 |
 | Home, End | first, last slide |
 
 ## Changing the slides

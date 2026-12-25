@@ -86,6 +86,10 @@ right = [['tbd'.index(t.k), [[round(z.real, 4), round(z.imag, 4)] for z in t.p]]
          if max(z.real for z in t.p) > -.1 and min(z.real for z in t.p) < 12.4 and any(abs(z.imag) < 7 for z in t.p)]
 (src / 'pattern.json').write_text(json.dumps(right, separators=(',', ':')))
 save('field', [(t.k, t.p) for t in tiles], pattern.SUNSET, (-12.4, -6.975, 12.4, 6.975), night=True)
+near = [(t.k, t.p) for t in tiles if abs(t.c) < 8]            # line drawings for the history slide
+frame = (-12.4, -6.975, 12.4, 6.975)
+for name, svg in dict(lines=pattern.lines(near, frame, .11), thin=pattern.lines(near, frame, .05), tiles=pattern.outlines(near, frame, .045)).items():
+    (src / 'art' / f'{name}.svg').write_text(svg)
 passage = complex((7 - 4 * TAU) / 4, TAU ** 2 * math.sin(math.pi / 5) + .18)   # the narrow place: the hottest color
 save('ring14', wall(H14), pattern.SUNSET, center=passage)
 for g, colors in ART.items(): save('r' + g, wall(headings(g)) + [('tb'[k], p) for k, p in filled[g]], colors)
