@@ -334,7 +334,7 @@ Give the audience a moment to look. It is natural to believe that it always work
   </div>
   <aside>This ring has 14 decagons.
 NEXT: the area test is perfect: 12 bowties and 17 bobbins. So the area gives no reason to fail.
-NEXT: but no filling exists. And we can prove it by hand. The next three slides are the proof.</aside>
+NEXT: but no filling exists. And we can prove it by hand. The next four slides are the proof.</aside>
 </section>
 
 <section data-steps="1" data-min="0:45">
@@ -345,10 +345,25 @@ NEXT: but no filling exists. And we can prove it by hand. The next three slides 
 Look at the side AB of the lower decagon. If the hole is filled, some tile must sit on AB. Which tile can it be?</aside>
 </section>
 
+<section data-steps="3" data-min="0:50">
+  <h2>The key rule: tiles always meet side to side</h2>
+  <div class="grid" data-fig-each="corners" style="top:215px;grid-template-columns:repeat(3,1fr)"></div>
+  <div class="box" style="left:110px;right:110px;top:745px">
+    <p>Can a corner sit in the middle of a side? The corners there must add up to 180°. <span data-from="3">But every corner is 72°, 144° or 216°, so this never works.</span></p>
+    <p class="big rust" data-from="3" style="font-size:50px"><b>So a tile on <i class="math">AB</i> must use the whole side <i class="math">AB</i>.</b></p>
+  </div>
+  <aside>This small lemma is the most important tool in our work. The hand proof uses it, and the computer search uses it too.
+Question: can a tile touch only a part of a side? Then a corner sits in the middle of a side, at the white dot.
+First picture: 72 plus 72 is 144. A gap of 36 degrees stays, and no corner is that small.
+NEXT: 144 alone leaves the same gap.
+NEXT: 216 is more than 180, so it runs into the tile below.
+NEXT: so tiles always meet along whole sides. This turns an infinite problem into a finite one: on each side there are only a few ways to place a tile.</aside>
+</section>
+
 <section data-steps="6" data-min="1:15">
   <h2>There are only six ways to cover <i>AB</i></h2>
   <div class="grid" data-fig-each="six" style="top:205px;grid-template-columns:repeat(3,1fr);gap:26px 40px"></div>
-  <aside>The tile on AB must use the whole side AB. The reason: all corners are multiples of 72 degrees, and these can never add up to a straight angle of 180.
+  <aside>We just saw that the tile on AB must use the whole side AB.
 So there are three ways to place a bowtie and three ways to place a bobbin.
 Press NEXT six times, one for each. Red shows where the tile runs into the upper decagon. All six fail.</aside>
 </section>
@@ -379,6 +394,25 @@ NEXT three times. Each step adds two decagons, one above and one below.
 So for every number from 14 up, there is a ring that cannot be filled. This is also proved by hand.</aside>
 </section>
 
+<section data-steps="2" data-min="0:45">
+  <h2>Our main theorem</h2>
+  <p class="box" style="left:110px;right:110px;top:205px;font:600 62px/1.2 Garamond,Georgia,serif">For every <i>n</i> ≥ 14 there is a ring of <i>n</i> decagons that has the right area for whole tiles, but <span class="rust">cannot be filled</span>.</p>
+  <table data-from="1" style="top:400px">
+    <thead><tr><th>Decagons</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th><th>19</th><th>20</th><th>21</th><th>…</th></tr></thead>
+    <tbody>
+      <tr><td>Bowties needed</td><td>12</td><td>13</td><td>16</td><td>17</td><td>20</td><td>21</td><td>24</td><td>25</td><td>…</td></tr>
+      <tr><td>Bobbins needed</td><td>17</td><td>19</td><td>22</td><td>24</td><td>27</td><td>29</td><td>32</td><td>34</td><td>…</td></tr>
+      <tr><td>Tiles that fit on <i class="math">AB</i></td><td class="hit">0</td><td class="hit">0</td><td class="hit">0</td><td class="hit">0</td><td class="hit">0</td><td class="hit">0</td><td class="hit">0</td><td class="hit">0</td><td class="hit">…</td></tr>
+    </tbody>
+  </table>
+  <p class="box big" data-from="2" style="left:110px;right:110px;bottom:70px;margin:0">The area always says yes. One side always says no.</p>
+  <aside>This is the main theorem of the paper, and it is proved by hand.
+Read it slowly. Two things are true at the same time: the area is right, and still no filling exists.
+NEXT: the table shows the rings from the last slide. For each ring the area gives whole numbers of bowties and bobbins. But on the side AB no tile fits, in every ring.
+NEXT: say the last line, then stop for a moment.
+If someone asks for the formula: each time we add two decagons, we need 4 more bowties and 5 more bobbins.</aside>
+</section>
+
 <section data-steps="1" data-min="1:00">
   <h2>What about 12 and 13? We ask a computer</h2>
   <svg class="box" data-fig="search" style="left:60px;top:190px;width:1060px;height:850px"></svg>
@@ -393,7 +427,7 @@ So for every number from 14 up, there is a ring that cannot be filled. This is a
   </div>
   <aside>For smaller rings our trap does not appear, so we search all possibilities. This is called backtracking.
 NEXT: this plays the real search, step by step, on a ring of 12 decagons. It takes about 15 seconds. You see tiles go in and come out again.
-At the end every path is dead. The number 344 counts the steps of this search, not all arrangements of tiles. Nothing is missed: some tile must cover the chosen side, and we try every tile that fits there. Another order of steps gives another number, but the same answer. So this ring of 12 cannot be filled. The computer checked everything, but it does not give us a short reason.</aside>
+At the end every path is dead. The number 344 counts the steps of this search, not all arrangements of tiles. Nothing is missed, because of the key rule: some tile must cover the chosen side, and we try every tile that fits there. Another order of steps gives another number, but the same answer. So this ring of 12 cannot be filled. The computer checked everything, but it does not give us a short reason.</aside>
 </section>
 
 <section data-min="1:00">
@@ -825,6 +859,15 @@ const EACH = {
       [2, five, '2007', 'Lu and Steinhardt', 'Five girih tiles can build many of the old patterns.'],
       [2, dewar, '2009', 'Robert Dewar', 'Brings the tiles to the classroom and asks about rings.']]
       .map(([s, pic, year, who, t]) => `<div class="stop" data-from="${s}"><svg viewBox="0 0 240 270" style="height:310px;overflow:visible">${pic}</svg><b>${year}</b><p><strong>${who}</strong><br>${t}</p></div>`).join('');
+  },
+  corners(el) {              // a corner in the middle of a flat side: 180 degrees can never be made
+    const P = [0, 0], low = decagon([0, -RHO]), at36 = (k, r) => [r * Math.cos(k * Math.PI / 5), r * Math.sin(k * Math.PI / 5)];
+    const gap = poly([P, at36(4, .8), at36(4.5, .8), at36(5, .8)], 'var(--rust)', 0), deg = (k, r, s, fill) => text(at36(k, r), s, .2, { style: `font-weight:700;fill:${fill}` });
+    const red = deg(4.5, 1.05, '36°', 'var(--rust)'), id = 'c' + ids++, big = tile(2, 0, P);
+    [[piece(tile(0, 0, P), .025) + piece(tile(4, 2, P), .025) + gap + deg(1, .42, '72°', '#0d1140') + deg(3, .42, '72°', '#fff') + red, '72° + 72° leaves a gap'],
+     [piece(tile(3, 0, P), .025) + gap + deg(2, .4, '144°', '#fff') + red, '144° leaves a gap'],
+     [piece(big, .025) + `<clipPath id="${id}">${poly(low.pts, '#000', 0)}</clipPath>` + poly(big.pts, 'var(--rust)', 0, { 'clip-path': `url(#${id})` }) + deg(.65, .46, '216°', '#0d1140'), '216° is too big']].forEach(([s, cap], i) =>
+      el.insertAdjacentHTML('beforeend', `<div data-from="${i}"><svg viewBox="-1.75 -1.75 3.5 2.45" style="overflow:hidden;height:380px;border-radius:10px;background:var(--hole)">${piece(low, .025)}${s}${dot(P, .055, '#fff', { stroke: 'var(--ink)', 'stroke-width': .025 })}</svg><p class="cap"><b>${cap}</b></p></div>`));
   },
   six(el) {
     const a = S36 / TAU, dx = (7 - 4 * TAU) / 2, low = decagon([0, -RHO]), up = decagon([dx, a + RHO]);

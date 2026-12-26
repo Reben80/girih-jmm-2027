@@ -317,6 +317,15 @@ const EACH = {
       [2, dewar, '2009', 'Robert Dewar', 'Brings the tiles to the classroom and asks about rings.']]
       .map(([s, pic, year, who, t]) => `<div class="stop" data-from="${s}"><svg viewBox="0 0 240 270" style="height:310px;overflow:visible">${pic}</svg><b>${year}</b><p><strong>${who}</strong><br>${t}</p></div>`).join('');
   },
+  corners(el) {              // a corner in the middle of a flat side: 180 degrees can never be made
+    const P = [0, 0], low = decagon([0, -RHO]), at36 = (k, r) => [r * Math.cos(k * Math.PI / 5), r * Math.sin(k * Math.PI / 5)];
+    const gap = poly([P, at36(4, .8), at36(4.5, .8), at36(5, .8)], 'var(--rust)', 0), deg = (k, r, s, fill) => text(at36(k, r), s, .2, { style: `font-weight:700;fill:${fill}` });
+    const red = deg(4.5, 1.05, '36°', 'var(--rust)'), id = 'c' + ids++, big = tile(2, 0, P);
+    [[piece(tile(0, 0, P), .025) + piece(tile(4, 2, P), .025) + gap + deg(1, .42, '72°', '#0d1140') + deg(3, .42, '72°', '#fff') + red, '72° + 72° leaves a gap'],
+     [piece(tile(3, 0, P), .025) + gap + deg(2, .4, '144°', '#fff') + red, '144° leaves a gap'],
+     [piece(big, .025) + `<clipPath id="${id}">${poly(low.pts, '#000', 0)}</clipPath>` + poly(big.pts, 'var(--rust)', 0, { 'clip-path': `url(#${id})` }) + deg(.65, .46, '216°', '#0d1140'), '216° is too big']].forEach(([s, cap], i) =>
+      el.insertAdjacentHTML('beforeend', `<div data-from="${i}"><svg viewBox="-1.75 -1.75 3.5 2.45" style="overflow:hidden;height:380px;border-radius:10px;background:var(--hole)">${piece(low, .025)}${s}${dot(P, .055, '#fff', { stroke: 'var(--ink)', 'stroke-width': .025 })}</svg><p class="cap"><b>${cap}</b></p></div>`));
+  },
   six(el) {
     const a = S36 / TAU, dx = (7 - 4 * TAU) / 2, low = decagon([0, -RHO]), up = decagon([dx, a + RHO]);
     for (let o = 0; o < 6; o++) {
