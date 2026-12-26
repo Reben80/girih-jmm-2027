@@ -166,6 +166,33 @@ const FIG = {
       `<g ${at(from(1))}>` + R.links.map(t => piece(q(t), .035)).join('') + R.decagons.map(t => piece(q(t), .035)).join('') + byAngle(fills('11111')).map(t => piece(q(t), .035)).join('') + '</g>';
     view(svg, [-1.6, -2.55, 14.2, 4.6]);
   },
+  recipe(svg) {              // all pairs (bowties, bobbins); the line of area 1 + 3 tau meets only one of them
+    const A = 1 + 3 * TAU, X = a => a * 1.35, P = (a, b) => [X(a), b * 1.35]; let s = '';
+    for (let a = 0; a <= 6; a++) s += line(P(a, 0), P(a, 4), 'var(--pale)', .035) + text([X(a), -.42], a, .38);
+    for (let b = 0; b <= 4; b++) s += line(P(0, b), P(6, b), 'var(--pale)', .035) + text([-.42, b * 1.35], b, .38);
+    for (let a = 0; a <= 6; a++) for (let b = 0; b <= 4; b++) s += dot(P(a, b), .1, 'var(--navy)');
+    s += text([X(3), -1.02], 'bowties', .42, { style: 'font-weight:700;fill:#96660a' }) + `<g transform="translate(-1.02 ${f(-2 * 1.35)}) rotate(-90)">${text([0, 0], 'bobbins', .42, { style: 'font-weight:700;fill:#11706e' })}</g>`;
+    s += `<g ${at(from(1))}>${line(P(A, 0), P(0, A / TAU), 'var(--rust)', .07)}</g><g ${at(from(2))}>${dot(P(1, 3), .24, 'var(--rust)', { stroke: '#fff', 'stroke-width': .06 })}${text([X(1) + .95, 3 * 1.35 + .56], '1 + 3τ', .5, { class: 'g', style: 'fill:var(--rust);font-weight:600' })}</g>`;
+    svg.innerHTML = s; view(svg, [-1.45, -5.75, 9.9, 7.15]);
+  },
+  lace(svg) {
+    const y = i => -i * 1.05, row = i => text([0, y(i)], `x<tspan dy=".14" font-size=".3">${i + 1}</tspan>`, .5, { class: 'g' }) + text([2.4, y(i)], `y<tspan dy=".14" font-size=".3">${i + 1}</tspan>`, .5, { class: 'g' });
+    let s = ''; for (let i = 0; i < 3; i++) { s += row(i); if (i < 2) s += line([.42, y(i) - .12], [1.98, y(i + 1) + .12], '#11706e', .06) + line([1.98, y(i) - .12], [.42, y(i + 1) + .12], 'var(--rust)', .06); }
+    svg.innerHTML = s; view(svg, [-.4, -.45, 3.2, 3.1]);
+  },
+  shoelace(svg) {            // each side of the hole makes a triangle with O; a red one would count as minus
+    const code = '1213312133', R = ringOf(code), O = center(R.hole), n = R.hole.length, unit = (2 * TAU - 1) * S36, out = svg.closest('section').querySelector('[data-area]');
+    const tri = R.hole.map((p, i) => { const q = R.hole[(i + 1) % n], u = add(p, O, -1), v = add(q, O, -1); return { pts: [O, p, q], area: (u[0] * v[1] - u[1] * v[0]) / 2 / unit }; });
+    svg.innerHTML = poly(R.hole, COLORS.hole, 0) + wall(R) + '<g class="t"></g>' + `<g ${at(from(2))}>${byAngle(fills(code)).map(t => piece(t, .05)).join('')}</g>` +
+      `<g data-until="1">${R.hole.map(p => dot(p, .13, '#fff', { stroke: 'var(--ink)', 'stroke-width': .06 })).join('')}${dot(O, .2, 'var(--ink)')}${text(add(O, [.55, .1]), 'O', .8, { class: 'g' })}</g>`;
+    view(svg, box(all(R)));
+    const g = svg.querySelector('.t'); let timer;
+    const upTo = k => { g.innerHTML = tri.slice(0, k).map((t, i) => poly(t.pts, t.area < 0 ? 'var(--rust)' : 'var(--bow)', .04, { opacity: t.area < 0 ? .8 : i % 2 ? .6 : .9 })).join(''); out.textContent = tri.slice(0, k).reduce((a, t) => a + t.area, 0).toFixed(2); };
+    return (s, anim) => {
+      clearInterval(timer); upTo(s ? n : 0);
+      if (s === 1 && anim) { let k = 0; upTo(0); timer = setInterval(() => { upTo(++k); if (k >= n) clearInterval(timer); }, 160); }
+    };
+  },
   wall(svg) { return ringGrid(svg, [5, 6, 7, 8, 9, 10, 11].flatMap(n => Object.keys(DATA.fills[n])), 1800, 876, false); },
   size(svg) { return ringGrid(svg, Object.keys(DATA.fills[svg.dataset.n]), 1230, 980, true); },
   r14(svg) { const R = ring(H14); svg.innerHTML = poly(R.hole, COLORS.hole, 0) + wall(R); view(svg, box(all(R))); },
