@@ -70,8 +70,8 @@ const FIG = {
       if (t.kind === 'bowtie' && i % 3 === 2) return i === 2 ? text(mid(t.pts[2], t.pts[5]), '216°', .165, { style: 'font-weight:700' }) : '';
       const n = t.pts.length, a = t.pts[mod(i - 1, n)], b = t.pts[(i + 1) % n];
       const ang = mod(Math.atan2(a[1] - p[1], a[0] - p[0]) - Math.atan2(b[1] - p[1], b[0] - p[0]), 2 * Math.PI), m = Math.atan2(b[1] - p[1], b[0] - p[0]) + ang / 2;
-      const deg = Math.round(ang * 180 / Math.PI), r = deg === 72 ? .34 : .3;
-      return text(add(p, [Math.cos(m), Math.sin(m)], r), deg + '°', .165, { fill: '#fff', style: `font-weight:700;fill:${t.kind === 'bowtie' ? '#0d1140' : '#fff'}` });
+      const deg = Math.round(ang * 180 / Math.PI), [size, r] = { decagon: [.27, .38], bobbin: deg === 72 ? [.2, .46] : [.22, .32], bowtie: [.2, .35] }[t.kind];
+      return text(add(p, [Math.cos(m), Math.sin(m)], r), deg + '°', size, { fill: '#fff', style: `font-weight:700;fill:${t.kind === 'bowtie' ? '#0d1140' : '#fff'}` });
     }).join('');
     const name = (x, s, k) => text([x, -2.08], s, .38, { style: 'font-weight:700' });
     svg.innerHTML = piece(D) + piece(B) + piece(T) + mark(D) + mark(B) + mark(T) + name(0, 'decagon') + name(4.1, 'bobbin') + name(6.8, 'bowtie');
@@ -324,8 +324,8 @@ const EACH = {
       el.insertAdjacentHTML('beforeend', `<div data-from="${o + 1}"><svg viewBox="-1.75 -1.98 3.5 2.33" style="overflow:hidden;height:340px;border-radius:10px;background:var(--hole)">
         <clipPath id="${id}">${poly(up.pts, '#000', 0)}</clipPath>${piece(low, .02)}${piece(up, .02)}${piece(t, .02)}
         ${poly(t.pts, 'var(--rust)', .02, { 'clip-path': `url(#${id})` })}${line([-.5, 0], [.5, 0], '#fff', .035)}
-        ${text([-.39, -.13], 'A', .17, { class: 'g', style: 'fill:#fff' })}${text([.39, -.13], 'B', .17, { class: 'g', style: 'fill:#fff' })}</svg>
-        <p class="small" style="margin-top:8px">${o < 3 ? 'Bowtie' : 'Bobbin'} ${o % 3 + 1} does not fit</p></div>`);
+        ${text([-.39, -.13], 'A', .23, { class: 'g', style: 'fill:#fff' })}${text([.39, -.13], 'B', .23, { class: 'g', style: 'fill:#fff' })}</svg>
+        <p style="margin-top:2px;font-size:38px">${o < 3 ? 'Bowtie' : 'Bobbin'} ${o % 3 + 1} does not fit</p></div>`);
     }
   },
   three(el) {

@@ -15,7 +15,7 @@ for (const el of document.querySelectorAll('[data-gallery]')) {
   el.innerHTML = works.map(([id, name, n], i) => {
     const x = 60 + (i % 3) * 600 + (600 - W * k0) / 2, y = 40 + Math.floor(i / 3) * 440, v = document.getElementById('art-' + id).getAttribute('viewBox');
     return `<div class="box work" style="left:60px;top:90px;width:${W}px;height:${H}px" data-small="translate(${x - 60}px,${y - 90}px) scale(${k0})"><svg viewBox="${v}"><use href="#art-${id}"/></svg></div>
-      <div class="box label"><p>${name}</p><p>${n} decagons</p></div><p class="box name" style="left:${60 + (i % 3) * 600}px;top:${y + H * k0 + 6}px">${name}</p>`;
+      <div class="box label"><p>${name}</p><p style="margin-bottom:26px">${n} decagons, made from the list</p><p class="code">${id.slice(1).match(n > 10 ? /.{6}/g : /.+/g).map(s => s.split('').join('&thinsp;')).join('<br>')}</p></div><p class="box name" style="left:${60 + (i % 3) * 600}px;top:${y + H * k0 + 6}px">${name}</p>`;
   }).join('');
   const all = q => [...el.querySelectorAll(q)], pics = all('.work'), labels = all('.label');
   handlers[slides.indexOf(el.closest('section'))].push(k => {
