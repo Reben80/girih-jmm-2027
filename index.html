@@ -57,6 +57,14 @@ svg [data-from], [data-from] { opacity: 0; transition: opacity .45s; }
 .move { transition: transform 1.1s cubic-bezier(.3,0,.2,1); }
 .art svg { width: 100%; height: 100%; }
 
+/* gallery */
+.work { transform-origin: 0 0; }
+.work, .label, .name { opacity: 0; transition: opacity .6s, transform 1.2s cubic-bezier(.3,0,.2,1); }
+.work.shown, .label.shown, .together .name { opacity: 1; }
+.label { left: 1310px; width: 560px; top: 400px; color: #cdd3f2; }
+.label p:first-child { font: 600 110px/1 Garamond, Georgia, serif; color: #eaf2f7; margin-bottom: 26px; }
+.name { width: 600px; margin: 0; text-align: center; font-size: 34px; color: #cdd3f2; }
+
 /* title */
 .title .panel { position: absolute; left: 0; top: 0; bottom: 0; width: 1010px; background: #141a4d; border-right: 10px solid var(--bow); padding: 150px 90px 0 110px; }
 .title .panel::after { content: ""; position: absolute; top: 0; bottom: 0; right: 14px; border-right: 3px solid var(--bow); }
@@ -434,11 +442,13 @@ All this is for the joint that we read from Dewar's drawing.</aside>
 NEXT: we draw the bands on each tile. They meet at the middle of the sides, so they always join. The mathematics gives us the pattern for free.</aside>
 </section>
 
-<section class="bleed dark" data-min="0:45">
-  <div class="box art" style="left:60px;top:50px;width:1800px;height:850px" data-gallery></div>
-  <h2 style="top:auto;bottom:58px;font-size:72px">Every fillable ring gives a new design</h2>
-  <aside>A few examples, all from our list of rings. We have hundreds of these, one for each fillable ring, and many rings can be filled in more than one way.
-Let the pictures work. Do not say much here.</aside>
+<section class="bleed dark" data-steps="6" data-min="1:15">
+  <div class="art" data-gallery></div>
+  <h2 data-from="6" style="top:auto;bottom:42px;right:auto;font-size:72px">Every fillable ring gives a new design</h2>
+  <p class="box" data-from="6" style="right:110px;bottom:56px;margin:0;font-size:36px;color:#cdd3f2">We choose the ring, the filling and the colors.</p>
+  <aside>Six designs, one at a time, like a small exhibition. All come from our list of rings.
+NEXT, five times: say only the name, wait a few seconds, and go on. Let the pictures work.
+NEXT: all six together. We make three choices: the ring, the filling and the colors. We have hundreds of rings, and many can be filled in more than one way, so there are many more designs.</aside>
 </section>
 
 <section class="bleed dark" data-min="0:45">
@@ -470,7 +480,8 @@ Three: if we allow one more tile, for example the pentagon, can we always fill?<
   <h2 style="font-size:112px;top:110px">Thank you</h2>
   <div class="box" style="left:110px;width:1000px;top:300px">
     <p>Rebin Muhammad, Montgomery College<br>Alexandra Veremeychik, University of Maryland</p>
-    <div class="refs soft" style="margin-top:64px">
+    <p class="soft" style="margin-top:36px">We thank the organizers of the SIGMAA special session on Mathematics and the Arts.</p>
+    <div class="refs soft" style="margin-top:44px">
       <p>R. E. Dewar, Islamic girih tiles in their own right as a history lesson and design exercise in the classroom, <i>Symmetry: Culture and Science</i> 20 (2009), 201–216.</p>
       <p>P. J. Lu and P. J. Steinhardt, Decagonal and quasi-crystalline tilings in medieval Islamic architecture, <i>Science</i> 315 (2007), 1106–1110.</p>
       <p>G. Necipoğlu, <i>The Topkapı Scroll: Geometry and Ornament in Islamic Architecture</i>, Getty Center, 1995.</p>
@@ -840,9 +851,22 @@ for (const el of document.querySelectorAll('[data-art]')) {
   el.setAttribute('viewBox', sym.getAttribute('viewBox'));
   el.innerHTML = `<use href="#art-${el.dataset.art}"/>`;
 }
+/* The gallery: one large design at each step, then all of them together. */
 for (const el of document.querySelectorAll('[data-gallery]')) {
-  const names = ['r11111', 'r12221222', 'r1313131313', 'r114115114115', 'r121333121333', 'r132223132223'];
-  el.innerHTML = names.map((n, i) => { const v = document.getElementById('art-' + n).getAttribute('viewBox'); return `<svg viewBox="${v}" class="box" style="left:${(i % 3) * 600 + 20}px;top:${Math.floor(i / 3) * 430}px;width:560px;height:415px"><use href="#art-${n}"/></svg>`; }).join('');
+  const works = [['r11111', 'Ember', 5], ['r12221222', 'Lagoon', 8], ['r1313131313', 'Rose garden', 10], ['r114115114115', 'Pinwheel', 12], ['r121333121333', 'Glacier', 12], ['r132223132223', 'Meadow', 12]];
+  const W = 1190, H = 900, k0 = .41;
+  el.innerHTML = works.map(([id, name, n], i) => {
+    const x = 60 + (i % 3) * 600 + (600 - W * k0) / 2, y = 40 + Math.floor(i / 3) * 440, v = document.getElementById('art-' + id).getAttribute('viewBox');
+    return `<div class="box work" style="left:60px;top:90px;width:${W}px;height:${H}px" data-small="translate(${x - 60}px,${y - 90}px) scale(${k0})"><svg viewBox="${v}"><use href="#art-${id}"/></svg></div>
+      <div class="box label"><p>${name}</p><p>${n} decagons</p></div><p class="box name" style="left:${60 + (i % 3) * 600}px;top:${y + H * k0 + 6}px">${name}</p>`;
+  }).join('');
+  const all = q => [...el.querySelectorAll(q)], pics = all('.work'), labels = all('.label');
+  handlers[slides.indexOf(el.closest('section'))].push(k => {
+    const end = k >= works.length;
+    el.classList.toggle('together', end);
+    pics.forEach((e, i) => { e.style.transform = end ? e.dataset.small : ''; e.classList.toggle('shown', end || i === k); });
+    labels.forEach((e, i) => e.classList.toggle('shown', i === k));
+  });
 }
 for (const el of document.querySelectorAll('[data-fig-each]')) EACH[el.dataset.figEach](el);
 for (const el of document.querySelectorAll('[data-fig]')) {
