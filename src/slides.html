@@ -15,26 +15,26 @@ The talk is about one simple question on tiles from Islamic geometric art. The q
   <svg class="box" data-fig="under" style="inset:0;width:1920px;height:1080px"></svg>
   <div class="box" style="left:0;right:0;bottom:0;padding:30px 110px 34px;background:#141a4d;color:#eaf2f7;border-top:8px solid var(--bow)">
     <div style="display:grid">
-      <div data-until="0" style="grid-area:1/1"><p class="big" style="font-family:Garamond,Georgia,serif;font-weight:600;margin:0">How would you draw this without a computer?</p>
+      <div data-until="0" style="grid-area:1/1"><p class="big" style="font-family:Garamond,Georgia,serif;font-weight:600;margin:0">Girih and the polygonal technique</p>
       <p style="margin:6px 0 0;color:#cdd3f2;font-size:36px">"Girih" is the Persian word for knot.</p></div>
-      <div data-from="1" style="grid-area:1/1"><p class="big" style="font-family:Garamond,Georgia,serif;font-weight:600;margin:0">One answer: hide a simple tiling under it</p>
-      <p style="margin:6px 0 0;color:#cdd3f2;font-size:36px">The bands always cross at the middle of a tile side. (Lu and Steinhardt, 2007)</p></div>
+      <div data-from="1" style="grid-area:1/1"><p class="big" style="font-family:Garamond,Georgia,serif;font-weight:600;margin:0">First draw polygons, then the bands</p>
+      <p style="margin:6px 0 0;color:#cdd3f2;font-size:36px">The bands cross at the middle of each side. Then the polygons are erased.</p></div>
     </div>
   </div>
   <aside>This is a girih pattern: interlaced bands with stars. "Girih" is the Persian word for knot.
-ASK THE AUDIENCE: how would you draw this without a computer? Wait for one or two answers. Most people say "ruler and compass".
-NEXT: here is another way. Under the bands there is a tiling. The bands cross at the middle of each tile side, so the tiles carry the whole pattern.
+ASK THE AUDIENCE: how would you draw this? Wait for one or two answers.
+NEXT: this is the polygonal technique. Under the bands there is a tiling by polygons. The bands cross at the middle of each side, so the polygons carry the whole pattern. At the end only the bands stay.
 Lu and Steinhardt proposed in 2007 that artisans worked with such tiles by about the year 1200. Scholars still discuss how much the artisans used them.
-We drew this pattern ourselves with a small program.</aside>
+We drew this pattern ourselves.</aside>
 </section>
 
 <section data-steps="2" data-min="1:30">
   <h2>The patterns are 800 years old. The question is new.</h2>
   <div data-fig-each="history" class="grid" style="top:270px;left:90px;right:90px;grid-template-columns:repeat(6,1fr);gap:26px"></div>
-  <p class="box soft small" style="left:110px;right:110px;bottom:58px">The patterns are our own drawings, not copies of the originals.</p>
+  <p class="box soft small" style="left:110px;right:110px;bottom:58px">Our own drawings</p>
   <aside>Three old stops first.
 1197: the Gunbad-i Kabud, a tomb tower with ten sides in Maragha, Iran. Its walls are covered with pentagons and decagons.
-1453: the Darb-i Imam shrine in Isfahan. It has a large pattern, and a small pattern of the same kind inside it.
+1453: the Darb-i Imam shrine in Isfahan. Our picture shows only the idea. The shrine has a large pattern, and a small pattern of the same kind inside it.
 About 1500: the Topkapi Scroll, now in Istanbul. It is a pattern book of builders, 29.5 meters long, with 114 patterns.
 NEXT: in the 1970s Roger Penrose found two tiles that cover the plane but never repeat.
 NEXT: in 2007 Lu and Steinhardt connected the two stories: many old patterns can be built from five tiles, and the shrine in Isfahan comes close to a Penrose pattern. Be careful here: how much the artisans knew is still discussed.
@@ -44,20 +44,20 @@ Two years later Robert Dewar took these tiles to the classroom and asked about r
 <section data-min="0:45">
   <h2>We use three of the five girih tiles</h2>
   <svg class="box" data-fig="tiles" style="left:110px;top:235px;width:1700px;height:560px"></svg>
-  <p class="box big" style="left:110px;right:110px;bottom:92px">Every side has length 1. Every corner is 72°, 144° or 216°.</p>
-  <aside>A decagon, a bobbin and a bowtie. All sides have the same length, so any two sides can be glued.
+  <p class="box big" style="left:110px;right:110px;bottom:92px">Every <span class="rust">side</span> has length 1. Every corner is 72°, 144° or 216°.</p>
+  <aside>A decagon, a bobbin and a bowtie. The decagon has only corners of 144 degrees. The bobbin has 72 and 144, the bowtie 72 and 216. All sides have the same length, so any two sides can be glued.
 Remember the corners: 72, 144, 216. All are multiples of 72 degrees. This small fact is used in the proof later.</aside>
 </section>
 
-<section data-steps="2" data-min="1:00">
+<section data-min="1:00">
   <h2>A bowtie joins two decagons</h2>
   <svg class="box" data-fig="joint" style="left:110px;top:200px;width:1700px;height:560px"></svg>
   <div class="box" style="left:110px;right:110px;bottom:84px">
-    <p data-from="1">Each decagon puts one corner into a notch of the bowtie: 144° + 216° = 360°.</p>
-    <p data-from="2">The centers are then <span class="math"><i>τ</i> + 2 ≈ 3.618</span> apart, where <span class="math"><i>τ</i> = (1 + √5)/2</span> is the golden ratio.</p>
+    <p>Each decagon puts one corner into a notch of the bowtie: 144° + 216° = 360°.</p>
+    <p>The centers are then <span class="math"><i>τ</i> + 2 ≈ 3.618</span> apart, where <span class="math"><i>τ</i> = (1 + √5)/2</span> is the golden ratio.</p>
   </div>
-  <aside>NEXT: the decagons slide into the two notches. The corner of the decagon and the notch of the bowtie make a full turn, so there is no gap.
-NEXT: the distance between the centers is tau plus 2. The golden ratio is already here.
+  <aside>The two decagons sit in the two notches. The corner of the decagon and the notch of the bowtie make a full turn, so there is no gap.
+The distance between the centers is tau plus 2. The golden ratio is already here.
 This is how we read the joint in Robert Dewar's 2009 drawing.</aside>
 </section>
 
@@ -82,7 +82,7 @@ NEXT: the light area in the middle is the hole. The whole talk is about this hol
   </div>
   <aside>Let the audience solve this one. ASK: which tile goes here, a bowtie or a bobbin?
 Click near a side of the hole to place a tile. Click a tile to change it. After the last choice the tile goes away.
-If you get stuck, say so: "No tile fits here, so an earlier tile was wrong." This is exactly how our computer search works later.
+If you get stuck, say so: "No tile fits here, so an earlier tile was wrong." This is exactly how our backtracking search works later.
 NEXT: shows a solution, if you have no time. (Use the arrow key. A click on the picture places tiles.)</aside>
 </section>
 
@@ -110,30 +110,39 @@ Middle: the chain closes, but two parts of it lie on top of each other.
 Right: two connectors touch on the same decagon. Dewar's rule forbids this too.</aside>
 </section>
 
-<section data-steps="1" data-min="0:45">
+<section data-steps="2" data-min="1:00">
   <h2>A ring is a short list of numbers</h2>
-  <svg class="box" data-fig="code" style="left:60px;top:190px;width:1080px;height:850px"></svg>
-  <div class="box" style="left:1190px;width:640px;top:330px">
-    <p>On each decagon, count the free sides that face the hole. Each number is from 1 to 5.</p>
-    <p class="num" data-from="1" style="font-size:78px;letter-spacing:.02em">1&thinsp;2&thinsp;1&thinsp;3&thinsp;1&thinsp;2&thinsp;1&thinsp;3</p>
-    <p data-from="1">For <i class="math">n</i> decagons the numbers add up to <span class="math">3<i>n</i> − 10</span>. Here <span class="math">3 · 8 − 10 = 14</span>.</p>
-    <p data-from="1">So a computer can list every ring.</p>
+  <svg class="box" data-fig="code" style="left:90px;top:190px;width:760px;height:600px"></svg>
+  <p class="box" style="left:90px;width:760px;top:815px;text-align:center"><b class="math" style="font-size:58px">1 2 1 3 1 2 1 3</b><br>free sides toward the hole</p>
+  <div class="box thm" style="left:930px;width:880px;top:205px" data-from="1">
+    <span class="name-tag">Proposition</span>
+    <p>In a closed ring of <i class="math">n</i> decagons, let <i class="math">g<sub>i</sub></i> be the number of free sides of decagon <i class="math">i</i> toward the hole. Then 1 ≤ <i class="math">g<sub>i</sub></i> ≤ 5 and</p>
+    <p class="eq"><i>g</i><sub>1</sub> + <i>g</i><sub>2</sub> + … + <i>g<sub>n</sub></i> = 3<i>n</i> − 10</p>
   </div>
-  <aside>The numbers count the free sides of each decagon toward the hole. They are the red sides.
-NEXT: this list tells us everything about the ring. We can build the ring again from the list.
-The sum must be 3n minus 10, because the ring turns once around. So for each n there are finitely many lists, and a computer can go through all of them.</aside>
+  <div class="box" data-from="2" style="left:930px;width:880px;top:680px">
+    <svg class="box" data-fig="open" style="left:0;top:0;width:430px;height:350px"></svg>
+    <div class="box" style="left:460px;width:420px;top:0"><p><b class="rust">The converse is false.</b></p>
+    <p>Same numbers, new order: <b class="math">1 1 1 2 1 3 2 3</b>. The sum is still 14, but the chain does not close.</p></div>
+  </div>
+  <aside>The numbers count the free sides of each decagon toward the hole. They are the red sides. Here n is 8, and the sum is 14, which is 3 times 8 minus 10.
+NEXT: this is always true for a closed ring. The reason: at each decagon we turn by 3 minus g steps of 36 degrees, and once around the ring is 10 steps. So 3n minus the sum is 10.
+NEXT: but the sum alone is not enough. Here are the same eight numbers in another order. The sum is 14 again, but the last joint does not come back to the first decagon. The dashed decagon shows where the chain ends.
+Also a closed chain can fail: the overlapping ring on the slide before has 10 decagons and the right sum, 20.
+For each n there are finitely many lists, so we can go through all of them.</aside>
 </section>
 
-<section data-steps="2" data-min="1:00">
+<section data-steps="2" data-min="1:10">
   <h2>The golden ratio counts the tiles for us</h2>
-  <svg class="box" data-fig="areas" style="left:110px;top:235px;width:1700px;height:500px"></svg>
-  <div class="box" style="left:110px;right:110px;bottom:84px">
-    <p data-from="1">The hole of the smallest ring is itself a decagon: area <span class="math">1 + 3<i>τ</i></span>, so <b class="bow">1 bowtie</b> and <b class="bob">3 bobbins</b>.</p>
-    <p data-from="2"><i class="math">τ</i> is irrational, so an area <span class="math"><i>a</i> + <i>b</i><i>τ</i></span> can only be made with <i class="math">a</i> bowties and <i class="math">b</i> bobbins.</p>
+  <svg class="box" data-fig="areas" style="left:110px;top:228px;width:1700px;height:345px"></svg>
+  <p class="box" data-from="1" style="left:110px;right:110px;top:622px">The hole of the smallest ring is itself a decagon: area <span class="math">1 + 3<i>τ</i></span>, so <b class="bow">1 bowtie</b> and <b class="bob">3 bobbins</b>.</p>
+  <div class="box thm" data-from="2" style="left:110px;right:110px;top:705px">
+    <span class="name-tag">Theorem (only one recipe)</span>
+    <p>Let <i class="math">a</i>, <i class="math">b</i>, <i class="math">c</i>, <i class="math">d</i> be whole numbers and <span class="math"><i>τ</i> = (1 + √5)/2</span>. If <span class="math"><i>a</i> + <i>bτ</i> = <i>c</i> + <i>dτ</i></span>, then <span class="math"><i>a</i> = <i>c</i></span> and <span class="math"><i>b</i> = <i>d</i></span>.</p>
+    <p><b>Why:</b> if <span class="math"><i>b</i> ≠ <i>d</i></span>, then <span class="math"><i>τ</i> = (<i>a</i> − <i>c</i>)/(<i>d</i> − <i>b</i>)</span> is a fraction, but <i class="math">τ</i> is irrational.</p>
   </div>
   <aside>Take the bowtie as the unit of area. Then the bobbin has area exactly tau.
 NEXT: the smallest ring has 5 decagons. Its hole has the area 1 plus 3 tau, so one bowtie and three bobbins. And it works.
-NEXT: because tau is irrational, there is only one possible pair of numbers. So the area of the hole tells us exactly how many tiles of each kind we need, before we try anything.
+NEXT: is this recipe unique? Yes. a counts bowties and b counts bobbins. Two different recipes for the same area would make tau a fraction, and tau is irrational. So the area of the hole tells us exactly how many tiles of each kind we need, before we try anything.
 If someone asks how we find the area: with the shoelace formula, from the corners of the hole. For all rings up to 13 decagons it gives whole numbers of tiles, so the area never tells us that a ring fails.</aside>
 </section>
 
@@ -232,7 +241,7 @@ Give the audience a moment to look. It is natural to believe that it always work
   </div>
   <aside>This ring has 14 decagons.
 NEXT: the area test is perfect: 12 bowties and 17 bobbins. So the area gives no reason to fail.
-NEXT: but no filling exists. And we can prove it by hand. The next four slides are the proof.</aside>
+NEXT: but no filling exists. And we can prove it by hand. The next three slides are the proof.</aside>
 </section>
 
 <section data-steps="1" data-min="0:45">
@@ -243,25 +252,10 @@ NEXT: but no filling exists. And we can prove it by hand. The next four slides a
 Look at the side AB of the lower decagon. If the hole is filled, some tile must sit on AB. Which tile can it be?</aside>
 </section>
 
-<section data-steps="3" data-min="0:50">
-  <h2>The key rule: tiles always meet side to side</h2>
-  <div class="grid" data-fig-each="corners" style="top:215px;grid-template-columns:repeat(3,1fr)"></div>
-  <div class="box" style="left:110px;right:110px;top:745px">
-    <p>Can a corner sit in the middle of a side? The corners there must add up to 180°. <span data-from="3">But every corner is 72°, 144° or 216°, so this never works.</span></p>
-    <p class="big rust" data-from="3" style="font-size:50px"><b>So a tile on <i class="math">AB</i> must use the whole side <i class="math">AB</i>.</b></p>
-  </div>
-  <aside>This small lemma is the most important tool in our work. The hand proof uses it, and the computer search uses it too.
-Question: can a tile touch only a part of a side? Then a corner sits in the middle of a side, at the white dot.
-First picture: 72 plus 72 is 144. A gap of 36 degrees stays, and no corner is that small.
-NEXT: 144 alone leaves the same gap.
-NEXT: 216 is more than 180, so it runs into the tile below.
-NEXT: so tiles always meet along whole sides. This turns an infinite problem into a finite one: on each side there are only a few ways to place a tile.</aside>
-</section>
-
 <section data-steps="6" data-min="1:15">
   <h2>There are only six ways to cover <i>AB</i></h2>
   <div class="grid" data-fig-each="six" style="top:205px;grid-template-columns:repeat(3,1fr);gap:26px 40px"></div>
-  <aside>We just saw that the tile on AB must use the whole side AB.
+  <aside>The tile on AB must use the whole side AB. The reason: a corner in the middle of a side needs corners that add up to 180 degrees, and 72, 144 and 216 never do.
 So there are three ways to place a bowtie and three ways to place a bobbin.
 Press NEXT six times, one for each. Red shows where the tile runs into the upper decagon. All six fail.</aside>
 </section>
@@ -293,20 +287,20 @@ So for every number from 14 up, there is a ring that cannot be filled. This is a
 </section>
 
 <section data-steps="1" data-min="1:00">
-  <h2>What about 12 and 13? We ask a computer</h2>
+  <h2>What about 12 and 13? Backtracking</h2>
   <svg class="box" data-fig="search" style="left:60px;top:190px;width:1060px;height:850px"></svg>
   <div class="box" style="left:1190px;width:640px;top:250px">
     <ol>
       <li>Find the open side with the fewest tiles that fit.</li>
-      <li>Try each tile that fits.</li>
-      <li>If some side has no tile, go back.</li>
+      <li>Try each tile that fits: one <b>branch</b> for each.</li>
+      <li>If some side has no tile, <b>go back</b> and try the next branch.</li>
     </ol>
     <p data-from="1" style="margin-top:46px"><span class="num" data-count>0</span><br>steps: one tile placed in each</p>
     <p data-from="1" class="rust" data-verdict><b>Every case is covered. No filling exists.</b></p>
   </div>
-  <aside>For smaller rings our trap does not appear, so we search all possibilities. This is called backtracking.
+  <aside>For smaller rings our trap does not appear, so we search all possibilities. The method is called backtracking.
 NEXT: this plays the real search, step by step, on a ring of 12 decagons. It takes about 15 seconds. You see tiles go in and come out again.
-At the end every path is dead. The number 344 counts the steps of this search, not all arrangements of tiles. Nothing is missed, because of the key rule: some tile must cover the chosen side, and we try every tile that fits there. Another order of steps gives another number, but the same answer. So this ring of 12 cannot be filled. The computer checked everything, but it does not give us a short reason.</aside>
+At the end every path is dead. The number 344 counts the steps of this search, not all arrangements of tiles. Nothing is missed, because tiles always use whole sides: some tile must cover the chosen side, and we try every tile that fits there. Another order of steps gives another number, but the same answer. So this ring of 12 cannot be filled. The computer checked everything, but it does not give us a short reason.</aside>
 </section>
 
 <section data-min="1:00">
@@ -328,7 +322,7 @@ Failures are rare. If you try rings by hand, you will probably never meet one. T
 <section data-min="0:45">
   <h2>Three rings of 12 cannot be filled</h2>
   <div class="grid" data-fig-each="three" style="top:225px;grid-template-columns:repeat(3,1fr)"></div>
-  <p class="box" style="left:110px;right:110px;bottom:72px">Here no single side is blocked: every side of the hole accepts at least 4 placements. The only proof we know is the <b>computer search</b>.</p>
+  <p class="box" style="left:110px;right:110px;bottom:72px">Here no single side is blocked: every side of the hole accepts at least 4 placements. The only proof we know is the <b>backtracking search</b>.</p>
   <aside>These are the three smallest failures.
 They are different from the ring of 14. On every side of the hole some tile fits, in at least four ways. The trouble comes only after several tiles.
 So we have a computer proof but no short proof by hand. If you find one, please tell us.</aside>
@@ -340,7 +334,7 @@ So we have a computer proof but no short proof by hand. If you find one, please 
   <svg class="box" data-fig="line" style="left:110px;top:490px;width:1700px;height:440px"></svg>
   <aside>So the answer to the question is no, not always.
 From 5 to 11 every ring can be filled. At 12 and 13 a few fail. From 14 up there is always one that fails.
-Be clear about the two kinds of proof: up to 13 it is an exhaustive computer search. From 14 up it is a proof by hand.
+Be clear about the two kinds of proof: up to 13 it is an exhaustive backtracking search by computer. From 14 up it is a proof by hand.
 All this is for the joint that we read from Dewar's drawing.</aside>
 </section>
 
@@ -391,25 +385,23 @@ Two: up to 14 the share of failures is small but grows. We do not know what happ
 Three: if we allow one more tile, for example the pentagon, can we always fill?</aside>
 </section>
 
-<section class="dark" data-min="0:30">
-  <h2 style="font-size:112px;top:110px">Thank you</h2>
-  <p class="box" style="left:110px;top:250px;font:italic 500 54px/1.1 Garamond,Georgia,serif;color:var(--bow)">A perfect border cannot always be filled.</p>
-  <div class="box" style="left:110px;width:1000px;top:365px">
-    <p>Rebin Muhammad, Montgomery College<br>Alexandra Veremeychik, University of Maryland</p>
-    <p class="soft" style="margin-top:28px">We thank the organizers of the SIGMAA special session on Mathematics and the Arts.</p>
-    <div class="refs soft" style="margin-top:32px">
-      <p>R. E. Dewar, Islamic girih tiles in their own right as a history lesson and design exercise in the classroom, <i>Symmetry: Culture and Science</i> 20 (2009), 201–216.</p>
-      <p>P. J. Lu and P. J. Steinhardt, Decagonal and quasi-crystalline tilings in medieval Islamic architecture, <i>Science</i> 315 (2007), 1106–1110.</p>
-      <p>G. Necipoğlu, <i>The Topkapı Scroll: Geometry and Ornament in Islamic Architecture</i>, Getty Center, 1995.</p>
-      <p>P. R. Cromwell, The search for quasi-periodicity in Islamic 5-fold ornament, <i>The Mathematical Intelligencer</i> 31 (2009), 36–56.</p>
-    </div>
+<section data-min="0:10">
+  <h2>References</h2>
+  <div class="box" style="left:110px;right:110px;top:215px;font-size:38px;line-height:1.3">
+    <p>J. Bonner, <i>Islamic Geometric Patterns: Their Historical Development and Traditional Methods of Construction</i>, Springer, 2017.</p>
+    <p>P. R. Cromwell, The search for quasi-periodicity in Islamic 5-fold ornament, <i>The Mathematical Intelligencer</i> 31 (2009), 36–56.</p>
+    <p>R. E. Dewar, Islamic girih tiles in their own right as a history lesson and design exercise in the classroom, <i>Symmetry: Culture and Science</i> 20 (2009), 201–216.</p>
+    <p>P. J. Lu and P. J. Steinhardt, Decagonal and quasi-crystalline tilings in medieval Islamic architecture, <i>Science</i> 315 (2007), 1106–1110.</p>
+    <p>G. Necipoğlu, <i>The Topkapı Scroll: Geometry and Ornament in Islamic Architecture</i>, Getty Center, 1995.</p>
   </div>
-  <div class="box" style="left:1330px;top:300px;width:400px;text-align:center">
-    <div data-qr style="background:#fff;padding:26px;border-radius:14px"></div>
-    <p class="small" style="margin-top:26px;line-height:1.3">Girih Circuit, our free book<br><span class="soft">reben80.github.io/girih-circuit</span></p>
-  </div>
-  <aside>Say the orange line first, then thank you. It is the one sentence to remember.
-The code opens our free online book, where you can build rings and try to fill them yourself.
+  <aside>Do not read this slide. Say: we also thank the organizers of the SIGMAA special session on Mathematics and the Arts. Then go on.</aside>
+</section>
+
+<section class="dark bleed" data-min="0:20">
+  <h2 style="font-size:190px;top:400px;right:auto">Thank you</h2>
+  <div class="box" style="left:1180px;top:240px;width:600px"><div data-qr style="background:#fff;padding:36px;border-radius:14px"></div></div>
+  <aside>A perfect border cannot always be filled. Thank you.
+The code opens our free online book, Girih Circuit, where you can build rings and try to fill them yourself.
 Likely questions:
 - Does the result depend on the joint? Yes. It is for this joint only.
 - How do you know the computer is right? Separate programs gave the same counts.

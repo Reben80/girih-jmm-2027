@@ -103,9 +103,9 @@ def look(colors,center,R,night=False):
     """Colors follow the distance from center (up to R). Dark stars at night, white stars by day."""
     g=lambda z:ramp(colors,abs(z-center)/R)
     if night: return dict(ink=INK,band=WHITE,W=.085,O=.018,cell=lambda z,n:g(z),tri=lambda z:mix(g(z),WHITE,.6),
-        star=lambda z,k,tip:(mix('#2a3488',ramp(colors,max(.42,abs(z-center)/R)),.38) if tip else INK) if k=='d' else ('#262e80' if tip else '#1a2060'))
+        star=lambda z,k:mix('#1b2263',ramp(colors,max(.42,abs(z-center)/R)),.22) if k=='d' else '#262e80')
     return dict(ink=WHITE,band=INK,W=.05,O=.03,cell=lambda z,n:g(z),tri=lambda z:mix(g(z),WHITE,.6),
-        star=lambda z,k,tip:mix(g(z),WHITE,(1 if tip else .72) if k=='d' else (.75 if tip else .5)))
+        star=lambda z,k:mix(g(z),WHITE,.86 if k=='d' else .78))
 def art(tiles,box,st,S=100):
     """Bands and colored cells on the tiles, as SVG. st is a look from look()."""
     x0,y0,x1,y1=box;P=lambda z:f'{(z.real-x0)*S:.1f} {(y1-z.imag)*S:.1f}'
@@ -130,8 +130,7 @@ def art(tiles,box,st,S=100):
             cr[key(M[i])]=(M[i],1j*d[i]*cmath.rect(1,math.radians(36)))
         if rx: link.append([key(p[j]) for j in rx]);continue
         star.append((k,c,out))
-    for k,c,out in star:     # folded stars: two triangles for each ray
-        for i,(z,tip) in enumerate(out): o.append(fill([c,z,out[(i+1)%len(out)][0]],st['star'](c,k,tip)))
+    for k,c,out in star: o.append(fill([z for z,_ in out],st['star'](c,k)))
     for t in tri: o.append(fill(t,st['tri'](sum(t)/4)))
     par={v:v for v in V}
     def root(v):
@@ -140,13 +139,12 @@ def art(tiles,box,st,S=100):
     for u,v in link: par[root(u)]=root(v)
     comp=defaultdict(list)
     for v in V: comp[root(v)].append(v)
-    for vs in comp.values():
+    for vs in comp.values():   # one flat color for each shape between the bands
         m=sum(V[v][0][0] for v in vs)/len(vs);f=st['cell'](m,len(vs))
         for v in vs:
             z=V[v][0][0]
             for _,k,q in V[v]:
-                w=[z]+q;a=(sum(q)/len(q)-z);s=(a/abs(a)*cmath.rect(1,-2.2)).real   # light from the upper left
-                o.append(fill(w,mix(f,'#ffffff',.16*s) if s>0 else mix(f,'#0b1030',-.16*s)))
+                o.append(fill([z]+q,f))
     W,O=st['W'],st['O'];J='fill="none" stroke-linejoin="miter" stroke-miterlimit="6" stroke-linecap="round"'
     allp=''.join(path(q,False) for q in seg)
     ws=lambda x:f'{x*S:.1f}'

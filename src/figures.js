@@ -70,19 +70,19 @@ const FIG = {
       if (t.kind === 'bowtie' && i % 3 === 2) return i === 2 ? text(mid(t.pts[2], t.pts[5]), '216°', .165, { style: 'font-weight:700' }) : '';
       const n = t.pts.length, a = t.pts[mod(i - 1, n)], b = t.pts[(i + 1) % n];
       const ang = mod(Math.atan2(a[1] - p[1], a[0] - p[0]) - Math.atan2(b[1] - p[1], b[0] - p[0]), 2 * Math.PI), m = Math.atan2(b[1] - p[1], b[0] - p[0]) + ang / 2;
-      const deg = Math.round(ang * 180 / Math.PI), [size, r] = { decagon: [.27, .38], bobbin: deg === 72 ? [.2, .46] : [.22, .32], bowtie: [.2, .35] }[t.kind];
+      const deg = Math.round(ang * 180 / Math.PI), [size, r] = { decagon: [.32, .42], bobbin: deg === 72 ? [.24, .5] : [.26, .38], bowtie: [.24, .4] }[t.kind];
       return text(add(p, [Math.cos(m), Math.sin(m)], r), deg + '°', size, { fill: '#fff', style: `font-weight:700;fill:${t.kind === 'bowtie' ? '#0d1140' : '#fff'}` });
     }).join('');
-    const name = (x, s, k) => text([x, -2.08], s, .38, { style: 'font-weight:700' });
-    svg.innerHTML = piece(D) + piece(B) + piece(T) + mark(D) + mark(B) + mark(T) + name(0, 'decagon') + name(4.1, 'bobbin') + name(6.8, 'bowtie');
-    view(svg, [-1.7, -1.7, 9.1, 4.05]);
+    const side = (t, i) => { const a = t.pts[i], b = t.pts[(i + 1) % t.pts.length], m = mid(a, b); return line(a, b, 'var(--rust)', .06) + text([m[0], m[1] - .24], '1', .32, { style: 'font-weight:700;fill:var(--rust)' }); };
+    const name = (x, s, k) => text([x, -2.42], s, .38, { style: 'font-weight:700' });
+    svg.innerHTML = piece(D) + piece(B) + piece(T) + mark(D, [2]) + mark(B, [0, 1]) + mark(T, [0, 2]) + side(D, 7) + side(B, 0) + side(T, 0) + name(0, 'decagon') + name(4.1, 'bobbin') + name(6.8, 'bowtie');
+    view(svg, [-1.7, -1.7, 9.1, 4.4]);
   },
   joint(svg) {
     const t = tile(0, 0, [-.5, -Math.sin(Math.PI * .4)]), L = { ...t, kind: 'link' }, a = decagon([-STEP / 2, 0]), b = decagon([STEP / 2, 0]);
-    svg.innerHTML = piece(L) + `<g class="move l">${piece(a)}${dot([-STEP / 2, 0], .07, '#fff')}</g><g class="move r">${piece(b)}${dot([STEP / 2, 0], .07, '#fff')}</g>` +
-      `<g ${at(from(2, .1))}>${line([-STEP / 2, 0], [STEP / 2, 0], '#fff', .05)}<rect x="-.52" y="-.24" width="1.04" height=".48" rx=".1" fill="#fff"/>${text([0, 0], 'τ + 2', .36, { class: 'g' })}</g>`;
+    svg.innerHTML = piece(L) + `<g>${piece(a)}${dot([-STEP / 2, 0], .07, '#fff')}</g><g>${piece(b)}${dot([STEP / 2, 0], .07, '#fff')}</g>` +
+      `<g>${line([-STEP / 2, 0], [STEP / 2, 0], '#fff', .05)}<rect x="-.52" y="-.24" width="1.04" height=".48" rx=".1" fill="#fff"/>${text([0, 0], 'τ + 2', .36, { class: 'g' })}</g>`;
     view(svg, [-5.2, -1.72, 10.4, 3.44]);
-    return s => { const d = s ? 0 : 1.35; svg.querySelector('.l').style.transform = `translate(${-d}px,0)`; svg.querySelector('.r').style.transform = `translate(${d}px,0)`; };
   },
   chain(svg) {
     const R = ringOf('1213312133'), n = R.h.length;
@@ -157,6 +157,13 @@ const FIG = {
     svg.innerHTML = poly(R.hole, COLORS.hole, 0) + wall(R) + R.sides.map(([, a, b]) => line(a, b, 'var(--rust)', .17)).join('') +
       R.centers.map((c, i) => text(c, '12131213'[i], 1.25, { style: 'fill:#fff;font-weight:700' })).join('');
     view(svg, box(all(R)));
+  },
+  open(svg) {                // the same numbers in another order: the chain does not close
+    const code = '11121323', h = headings(code), c = [[0, 0]]; h.forEach(j => c.push(add(c.at(-1), dir(j), STEP)));
+    const D = c.slice(0, -1).map(decagon), L = h.map((j, i) => ({ ...tile(0, j, add(add(c[i], dir(j), TAU), tile(0, j, [0, 0]).pts[5], -1)), kind: 'link' }));
+    svg.innerHTML = L.map(t => piece(t)).join('') + D.map(t => piece(t)).join('') + c.slice(0, -1).map((p, i) => text(p, code[i], 1.25, { style: 'fill:#fff;font-weight:700' })).join('') +
+      `<g fill="none" stroke="var(--rust)" stroke-width=".12" stroke-dasharray=".35 .3">${decagon(c.at(-1)).pts.reduce((s, p, i) => s + (i ? 'L' : 'M') + f(p[0]) + ' ' + f(-p[1]), '<path d="')}Z"/></g>` + text(c.at(-1), '?', 1.6, { style: 'fill:var(--rust);font-weight:700' });
+    view(svg, box([...D, ...L, decagon(c.at(-1))].flatMap(t => t.pts)));
   },
   areas(svg) {
     const T = tile(0, 0, [-.5, -.95]), B = tile(3, 0, [2.6, -.95]), R = ringOf('11111'), c = center(R.hole), move = p => [p[0] - c[0] + 9.4, p[1] - c[1]];
@@ -244,7 +251,7 @@ const FIG = {
     }
     const br = (a, b, t1, t2, up) => { const x0 = X(a) - 40, x1 = X(b) + 40, yy = y + 78; return `<path d="M${x0} ${yy}v16H${x1}v-16" fill="none" stroke="var(--ink)" stroke-width="4"/><text x="${(x0 + x1) / 2}" y="${yy + 60}" font-size="40" style="font-weight:700">${t1}</text><text x="${(x0 + x1) / 2}" y="${yy + 108}" font-size="36" style="fill:var(--soft)">${t2}</text>`; };
     s += `<text x="${X(8)}" y="70" font-size="42" style="fill:#11706e;font-weight:700">every ring can be filled</text><text x="${X(16)}" y="70" font-size="42" style="fill:var(--rust);font-weight:700">some ring cannot be filled</text>`;
-    s += br(5, 13, 'Computer search', 'all rings checked') + br(14, 20, 'Proof by hand', 'one ring for each size, no end');
+    s += br(5, 13, 'Backtracking search', 'all rings checked') + br(14, 20, 'Proof by hand', 'one ring for each size, no end');
     s += `<text x="${X(20.75)}" y="${y - 6}" font-size="60" style="fill:var(--rust);font-weight:700">…</text>`;
     svg.innerHTML = s; svg.setAttribute('viewBox', '0 0 1760 440');
   },
@@ -296,9 +303,9 @@ const EACH = {
     const field = (x, y, w, n) => `<svg x="${x}" y="${y}" width="${w}" height="${w * .5625}" viewBox="0 0 2480 1395"><use href="#art-${n}"/></svg>`;
     const patch = inside => { const id = 'c' + ids++; return `<clipPath id="${id}"><circle cx="120" cy="135" r="112"/></clipPath><g clip-path="url(#${id})">${inside}</g>`; };
     const about = (w, n) => field(120 - w / 2, 135 - w * .5625 / 2, w, n);          // centered on the middle star
-    const tower = patch(`<rect width="240" height="270" fill="#1e2a78"/><g style="color:#fff">${about(640, 'lines')}</g>`);
-    const shrine = patch(`<rect width="240" height="270" fill="#12a5a0"/><g style="color:#d9fffb">${about(330, 'lines')}</g><g style="color:#0d1140">${about(1240, 'lines')}</g><g style="color:#ffae35">${about(1240, 'thin')}</g>`);
-    const scroll = patch(`<rect width="240" height="270" fill="#fff"/><g style="color:#d92d4c">${about(800, 'tiles')}</g><g style="color:#0d1140">${about(800, 'thin')}</g>`) + '<circle cx="120" cy="135" r="111" fill="none" stroke="#0d1140" stroke-width="2"/>';
+    const tower = patch(`<rect width="240" height="270" fill="#1e2a78"/><g style="color:#fff">${about(1050, 'lines')}</g>`);
+    const shrine = patch(`<rect width="240" height="270" fill="#12a5a0"/><g style="color:#ffae35">${about(1500, 'lines')}</g><g style="color:#fff"><clipPath id="small"><circle cx="120" cy="135" r="43"/></clipPath><g clip-path="url(#small)">${about(400, 'lines')}</g></g>`);
+    const scroll = patch(`<rect width="240" height="270" fill="#fff"/><g style="color:#d92d4c">${about(1300, 'tiles')}</g><g style="color:#0d1140">${about(1300, 'thin')}</g>`) + '<circle cx="120" cy="135" r="111" fill="none" stroke="#0d1140" stroke-width="2"/>';
     const penrose = () => {  // Robinson triangles, cut four times
       let T = [...Array(10).keys()].map(i => { let b = dir(i - .5), c = dir(i + .5); if (i % 2) [b, c] = [c, b]; return [0, [0, 0], b, c]; });
       const q = (a, b) => add(a, add(b, a, -1), 1 / TAU);
@@ -309,22 +316,13 @@ const EACH = {
     const five = `<g transform="translate(120 135) scale(37)">${piece(decagon([-1.3, 1.25]), .05)}${poly(walk([0, 2, 4, 6, 8], [1.05, .75]), '#5ac8fa', .05)}${piece(tile(3, 0, [-2.2, -2.55]), .05)}${poly(walk([0, 2, 5, 7], [-.15, -2.15]), '#d92d4c', .05)}${piece(tile(0, 0, [1.75, -2.55]), .05)}</g>`;
     const R = ringOf('11111'), b = box(all(R), .1), k = 232 / Math.max(b[2], b[3]);
     const dewar = `<g transform="translate(${f(120 - k * (b[0] + b[2] / 2))} ${f(135 - k * (b[1] + b[3] / 2))}) scale(${f(k)})">${wall(R, .07)}${fills('11111').map(t => piece(t, .07)).join('')}</g>`;
-    el.innerHTML = [[0, tower, '1197', 'Maragha, Iran', 'A ten-sided tomb tower, covered with pentagons and decagons.'],
-      [0, shrine, '1453', 'Isfahan, Iran', 'The Darb-i Imam shrine puts a small pattern inside a large one.'],
-      [0, scroll, 'about 1500', 'Topkapi Scroll', 'A pattern book for builders: 114 patterns on 29.5 meters.'],
-      [1, penrose(), '1970s', 'Roger Penrose', 'Two tiles cover the plane, but the pattern never repeats.'],
-      [2, five, '2007', 'Lu and Steinhardt', 'Five girih tiles can build many of the old patterns.'],
-      [2, dewar, '2009', 'Robert Dewar', 'Brings the tiles to the classroom and asks about rings.']]
+    el.innerHTML = [[0, tower, '1197', 'Maragha, Iran', 'A ten-sided tomb tower'],
+      [0, shrine, '1453', 'Isfahan, Iran', 'Small patterns inside a large one'],
+      [0, scroll, 'about 1500', 'Topkapi Scroll', 'A pattern book for builders'],
+      [1, penrose(), '1970s', 'Roger Penrose', 'A pattern that never repeats'],
+      [2, five, '2007', 'Lu and Steinhardt', 'Five girih tiles'],
+      [2, dewar, '2009', 'Robert Dewar', 'Asks about rings']]
       .map(([s, pic, year, who, t]) => `<div class="stop" data-from="${s}"><svg viewBox="0 0 240 270" style="height:310px;overflow:visible">${pic}</svg><b>${year}</b><p><strong>${who}</strong><br>${t}</p></div>`).join('');
-  },
-  corners(el) {              // a corner in the middle of a flat side: 180 degrees can never be made
-    const P = [0, 0], low = decagon([0, -RHO]), at36 = (k, r) => [r * Math.cos(k * Math.PI / 5), r * Math.sin(k * Math.PI / 5)];
-    const gap = poly([P, at36(4, .8), at36(4.5, .8), at36(5, .8)], 'var(--rust)', 0), deg = (k, r, s, fill) => text(at36(k, r), s, .2, { style: `font-weight:700;fill:${fill}` });
-    const red = deg(4.5, 1.05, '36°', 'var(--rust)'), id = 'c' + ids++, big = tile(2, 0, P);
-    [[piece(tile(0, 0, P), .025) + piece(tile(4, 2, P), .025) + gap + deg(1, .42, '72°', '#0d1140') + deg(3, .42, '72°', '#fff') + red, '72° + 72° leaves a gap'],
-     [piece(tile(3, 0, P), .025) + gap + deg(2, .4, '144°', '#fff') + red, '144° leaves a gap'],
-     [piece(big, .025) + `<clipPath id="${id}">${poly(low.pts, '#000', 0)}</clipPath>` + poly(big.pts, 'var(--rust)', 0, { 'clip-path': `url(#${id})` }) + deg(.65, .46, '216°', '#0d1140'), '216° is too big']].forEach(([s, cap], i) =>
-      el.insertAdjacentHTML('beforeend', `<div data-from="${i}"><svg viewBox="-1.75 -1.75 3.5 2.45" style="overflow:hidden;height:380px;border-radius:10px;background:var(--hole)">${piece(low, .025)}${s}${dot(P, .055, '#fff', { stroke: 'var(--ink)', 'stroke-width': .025 })}</svg><p class="cap"><b>${cap}</b></p></div>`));
   },
   six(el) {
     const a = S36 / TAU, dx = (7 - 4 * TAU) / 2, low = decagon([0, -RHO]), up = decagon([dx, a + RHO]);
