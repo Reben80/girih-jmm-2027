@@ -146,19 +146,20 @@ Also a closed chain can fail: the overlapping ring on the slide "Which rings cou
 
 <section data-steps="2" data-min="1:10">
   <h2>The golden ratio counts the tiles for us</h2>
-  <svg class="box" data-fig="areas" style="left:110px;top:210px;width:1700px;height:345px"></svg>
+  <svg class="box" data-fig="areas" style="left:110px;top:196px;width:1700px;height:345px"></svg>
   <div class="box thm" data-from="1" style="left:110px;right:110px;top:590px">
-    <span class="name-tag">Theorem</span>
-    <p>Take the bowtie as the unit of area. Then every tile, and the hole of every ring in this talk, has area</p>
-    <p class="eq"><i>a</i> + <i>bτ</i><span style="font:400 42px/1 Alegreya,sans-serif;margin-left:60px">with integers <i class="math">a</i>, <i class="math">b</i> and the golden ratio <span class="math"><i>τ</i> = (1 + √5)/2</span>.</span></p>
+    <span class="name-tag">Theorem (a necessary condition)</span>
+    <p>Take the bowtie as the unit of area. If a hole can be filled with our tiles, then its area is</p>
+    <p class="eq"><i>a</i> + <i>bτ</i><span style="font:400 42px/1 Alegreya,sans-serif;margin-left:60px">with integers <i class="math">a</i>, <i class="math">b</i> ≥ 0 and the golden ratio <span class="math"><i>τ</i> = (1 + √5)/2</span>.</span></p>
   </div>
-  <p class="box" data-from="2" style="left:110px;right:110px;top:915px"><b>We use this a lot:</b> to fill the hole we need <b class="bow"><i class="math">a</i> bowties</b> and <b class="bob"><i class="math">b</i> bobbins</b>.</p>
+  <p class="box" data-from="2" style="left:110px;right:110px;top:900px"><b>We use this a lot:</b> to fill the hole we need <b class="bow"><i class="math">a</i> bowties</b> and <b class="bob"><i class="math">b</i> bobbins</b>.<br>The right area is necessary, <b class="rust">but not sufficient</b>.</p>
   <aside>Take the bowtie as the unit of area. Then the bobbin has area exactly tau. The decagon has area 1 plus 3 tau.
-NEXT: every area we meet has this form: a whole number plus a whole number times the golden ratio. The hole of the smallest ring is an example. It is itself a decagon, so its area is 1 plus 3 tau.
+NEXT: every tile has an area of this form, so every hole that we can fill has it too: a whole number plus a whole number times the golden ratio. The hole of the smallest ring is an example. It is itself a decagon, so its area is 1 plus 3 tau.
 NEXT: we use this a lot. The area of the hole tells us how many tiles we need, before we try anything. Here it is one bowtie and three bobbins, and it works.
+But this goes only one way. The right area does not mean that the hole can be filled. Later we will see a ring of 14. Its hole has exactly the area of 12 bowties and 17 bobbins, and still it can not be filled.
 If someone asks why there is only one recipe: tau is irrational, so two different pairs a, b can not give the same area.
 If someone asks about decagons as tiles: a decagon can always be replaced by one bowtie and three bobbins.
-If someone asks how we know it for the holes: we computed the areas exactly, with the shoelace formula, for all rings up to 13 decagons and for the ring of 14. So the area never tells us that a ring fails.</aside>
+If someone asks about holes that can not be filled: they have this form too. We computed the areas exactly, with the shoelace formula, for all rings up to 13 decagons and for the ring of 14. So the area never tells us that a ring fails.</aside>
 </section>
 
 <section class="bleed dark sizes" data-min="0:10">
