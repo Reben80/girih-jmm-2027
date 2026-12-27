@@ -159,19 +159,19 @@ const FIG = {
     view(svg, box(all(R)));
   },
   open(svg) {                // the same numbers in another order: the chain does not close
-    const code = '11121323', h = headings(code), c = [[0, 0]]; h.forEach(j => c.push(add(c.at(-1), dir(j), STEP)));
+    const code = '11121323', h = headings(code).map(j => (j + 3) % 10), c = [[0, 0]]; h.forEach(j => c.push(add(c.at(-1), dir(j), STEP)));
     const D = c.slice(0, -1).map(decagon), L = h.map((j, i) => ({ ...tile(0, j, add(add(c[i], dir(j), TAU), tile(0, j, [0, 0]).pts[5], -1)), kind: 'link' }));
-    svg.innerHTML = L.map(t => piece(t)).join('') + D.map(t => piece(t)).join('') + c.slice(0, -1).map((p, i) => text(p, code[i], 1.25, { style: 'fill:#fff;font-weight:700' })).join('') +
+    const u = add(c[0], c.at(-1), -1), k = 1 / Math.hypot(...u), miss = `<g stroke-dasharray=".01 .42">${line(add(c.at(-1), u, 2 * k), add(c[0], u, -2 * k), 'var(--rust)', .2)}</g>`;
+    svg.innerHTML = miss + L.map(t => piece(t)).join('') + D.map(t => piece(t)).join('') + c.slice(0, -1).map((p, i) => text(p, code[i], 1.25, { style: 'fill:#fff;font-weight:700' })).join('') +
       `<g fill="none" stroke="var(--rust)" stroke-width=".12" stroke-dasharray=".35 .3">${decagon(c.at(-1)).pts.reduce((s, p, i) => s + (i ? 'L' : 'M') + f(p[0]) + ' ' + f(-p[1]), '<path d="')}Z"/></g>` + text(c.at(-1), '?', 1.6, { style: 'fill:var(--rust);font-weight:700' });
     view(svg, box([...D, ...L, decagon(c.at(-1))].flatMap(t => t.pts)));
   },
   areas(svg) {
     const T = tile(0, 0, [-.5, -.95]), B = tile(3, 0, [2.6, -.95]), R = ringOf('11111'), c = center(R.hole), move = p => [p[0] - c[0] + 9.4, p[1] - c[1]];
-    const m = t => ({ ...t, pts: t.pts.map(move) }), k = .62, sc = p => [9.4 + (p[0] - 9.4) * k, p[1] * k], q = t => ({ ...t, pts: t.pts.map(move).map(sc) });
-    const lab = (x, s) => text([x, -1.75], s, .42);
-    svg.innerHTML = piece(T) + piece(B) + `<text x="0" y="1.75" font-size=".42">area 1</text><text x="3.1" y="1.75" font-size=".42">area <tspan style="font-family:Garamond;font-style:italic">τ</tspan></text>` +
-      `<g ${at(from(1))}>` + R.links.map(t => piece(q(t), .035)).join('') + R.decagons.map(t => piece(q(t), .035)).join('') + byAngle(fills('11111')).map(t => piece(q(t), .035)).join('') + '</g>';
-    view(svg, [-1.6, -2.55, 14.2, 4.6]);
+    const k = .62, sc = p => [9.4 + (p[0] - 9.4) * k, p[1] * k], q = t => ({ ...t, pts: t.pts.map(move).map(sc) });
+    svg.innerHTML = piece(T) + piece(B) + `<text x="0" y="1.65" font-size=".56">area 1</text><text x="3.1" y="1.65" font-size=".56">area <tspan style="font-family:Garamond;font-style:italic">τ</tspan></text>` +
+      `<g ${at(from(1))}>` + R.links.map(t => piece(q(t), .035)).join('') + R.decagons.map(t => piece(q(t), .035)).join('') + byAngle(fills('11111')).map(t => piece(q(t), .035)).join('') + '<text x="14.6" y="-.4" font-size=".5">area of the hole</text><text x="14.6" y=".4" font-size=".64">1 + 3<tspan style="font-family:Garamond;font-style:italic">τ</tspan></text></g>';
+    view(svg, [-1.6, -2.55, 17.6, 4.6]);
   },
   wall(svg) { return ringGrid(svg, [5, 6, 7, 8, 9, 10, 11].flatMap(n => Object.keys(DATA.fills[n])), 1800, 876, false); },
   size(svg) { return ringGrid(svg, Object.keys(DATA.fills[svg.dataset.n]), 1230, 980, true); },

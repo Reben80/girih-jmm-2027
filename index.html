@@ -61,12 +61,11 @@ svg [data-from], [data-from] { opacity: 0; transition: opacity .45s; }
 
 /* gallery */
 .work { transform-origin: 0 0; }
-.work, .label, .name { opacity: 0; transition: opacity .6s, transform 1.2s cubic-bezier(.3,0,.2,1); }
-.work.shown, .label.shown, .together .name { opacity: 1; }
+.work, .label { opacity: 0; transition: opacity .6s, transform 1.2s cubic-bezier(.3,0,.2,1); }
+.work.shown, .label.shown { opacity: 1; }
 .label { left: 1310px; width: 560px; top: 400px; color: #cdd3f2; }
-.label p:first-child { font: 600 110px/1 Garamond, Georgia, serif; color: #eaf2f7; margin-bottom: 26px; }
+.label p:first-child { font: 600 92px/1 Garamond, Georgia, serif; color: #eaf2f7; margin-bottom: 26px; }
 .label .code { font: 600 58px/1.1 Garamond, Georgia, serif; color: var(--bow); }
-.name { width: 600px; margin: 0; text-align: center; font-size: 34px; color: #cdd3f2; }
 
 /* title */
 .title .panel { position: absolute; left: 0; top: 0; bottom: 0; width: 1010px; background: #141a4d; border-right: 10px solid var(--bow); padding: 150px 90px 0 110px; }
@@ -99,6 +98,10 @@ html.print #stage { position: static; transform: none !important; height: auto; 
 html.print section { position: relative; visibility: visible; opacity: 1; break-after: page; break-inside: avoid; }
 html.print * { transition: none !important; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.pair { top: 205px; text-align: center; }
+.pair svg { display: block; width: 100%; height: 600px; margin-bottom: 26px; }
+.pair p { margin: 0 0 12px; }
+.pair .math { font-size: 52px; }
 aside { display: none; }</style>
 </head>
 <body>
@@ -214,40 +217,56 @@ Middle: the chain closes, but two parts of it lie on top of each other.
 Right: two connectors touch on the same decagon. Dewar's rule forbids this too.</aside>
 </section>
 
-<section data-steps="2" data-min="1:00">
+<section data-steps="1" data-min="0:40">
   <h2>A ring is a short list of numbers</h2>
   <svg class="box" data-fig="code" style="left:90px;top:190px;width:760px;height:600px"></svg>
   <p class="box" style="left:90px;width:760px;top:815px;text-align:center"><b class="math" style="font-size:58px">1 2 1 3 1 2 1 3</b><br>free sides toward the hole</p>
-  <div class="box thm" style="left:930px;width:880px;top:205px" data-from="1">
+  <div class="box thm" style="left:930px;width:880px;top:225px" data-from="1">
     <span class="name-tag">Proposition</span>
     <p>In a closed ring of <i class="math">n</i> decagons, let <i class="math">g<sub>i</sub></i> be the number of free sides of decagon <i class="math">i</i> toward the hole. Then 1 ≤ <i class="math">g<sub>i</sub></i> ≤ 5 and</p>
     <p class="eq"><i>g</i><sub>1</sub> + <i>g</i><sub>2</sub> + … + <i>g<sub>n</sub></i> = 3<i>n</i> − 10</p>
   </div>
-  <div class="box" data-from="2" style="left:930px;width:880px;top:680px">
-    <svg class="box" data-fig="open" style="left:0;top:0;width:430px;height:350px"></svg>
-    <div class="box" style="left:460px;width:420px;top:0"><p><b class="rust">The converse is false.</b></p>
-    <p>Same numbers, new order: <b class="math">1 1 1 2 1 3 2 3</b>. The sum is still 14, but the chain does not close.</p></div>
+  <div class="box" data-from="1" style="left:970px;width:840px;top:740px">
+    <p>Here <i class="math">n</i> = 8:</p>
+    <p class="math" style="font-size:52px">1 + 2 + 1 + 3 + 1 + 2 + 1 + 3 = <b class="rust">14</b><br>3 · 8 − 10 = <b class="rust">14</b></p>
   </div>
-  <aside>The numbers count the free sides of each decagon toward the hole. They are the red sides. Here n is 8, and the sum is 14, which is 3 times 8 minus 10.
-NEXT: this is always true for a closed ring. The reason: at each decagon we turn by 3 minus g steps of 36 degrees, and once around the ring is 10 steps. So 3n minus the sum is 10.
-NEXT: but the sum alone is not enough. Here are the same eight numbers in another order. The sum is 14 again, but the last joint does not come back to the first decagon. The dashed decagon shows where the chain ends.
-Also a closed chain can fail: the overlapping ring on the slide before has 10 decagons and the right sum, 20.
+  <aside>The numbers count the free sides of each decagon toward the hole. They are the red sides.
+NEXT: this is always true for a closed ring. Here n is 8. The sum is 14, and 3 times 8 minus 10 is also 14. The reason: at each decagon we turn by 3 minus g steps of 36 degrees, and once around the ring is 10 steps. So 3n minus the sum is 10.
 For each n there are finitely many lists, so we can go through all of them.</aside>
+</section>
+
+<section data-steps="1" data-min="0:40">
+  <h2>The right sum is not enough</h2>
+  <div class="box pair" style="left:90px;width:850px">
+    <svg data-fig="code"></svg>
+    <p class="math">1 + 2 + 1 + 3 + 1 + 2 + 1 + 3 = 14</p>
+    <p><b class="bob">The ring closes.</b></p>
+  </div>
+  <div class="box pair" style="left:980px;width:850px" data-from="1">
+    <svg data-fig="open"></svg>
+    <p class="math">1 + 1 + 1 + 2 + 1 + 3 + 2 + 3 = 14</p>
+    <p><b class="rust">Same numbers, new order: it does not close.</b></p>
+  </div>
+  <aside>The converse of the proposition is false. On the left is the ring we just saw. The sum is 14.
+NEXT: the same eight numbers in another order. The sum is 14 again, so the turning is right. But the chain does not come back to the first decagon. The dashed decagon shows where the chain ends. It should lie on the first one.
+Also a closed chain can fail: the overlapping ring on the slide "Which rings count?" has 10 decagons and the right sum, 20.</aside>
 </section>
 
 <section data-steps="2" data-min="1:10">
   <h2>The golden ratio counts the tiles for us</h2>
-  <svg class="box" data-fig="areas" style="left:110px;top:228px;width:1700px;height:345px"></svg>
-  <p class="box" data-from="1" style="left:110px;right:110px;top:622px">The hole of the smallest ring is itself a decagon: area <span class="math">1 + 3<i>τ</i></span>, so <b class="bow">1 bowtie</b> and <b class="bob">3 bobbins</b>.</p>
-  <div class="box thm" data-from="2" style="left:110px;right:110px;top:705px">
-    <span class="name-tag">Theorem (only one recipe)</span>
-    <p>Let <i class="math">a</i>, <i class="math">b</i>, <i class="math">c</i>, <i class="math">d</i> be whole numbers and <span class="math"><i>τ</i> = (1 + √5)/2</span>. If <span class="math"><i>a</i> + <i>bτ</i> = <i>c</i> + <i>dτ</i></span>, then <span class="math"><i>a</i> = <i>c</i></span> and <span class="math"><i>b</i> = <i>d</i></span>.</p>
-    <p><b>Why:</b> if <span class="math"><i>b</i> ≠ <i>d</i></span>, then <span class="math"><i>τ</i> = (<i>a</i> − <i>c</i>)/(<i>d</i> − <i>b</i>)</span> is a fraction, but <i class="math">τ</i> is irrational.</p>
+  <svg class="box" data-fig="areas" style="left:110px;top:210px;width:1700px;height:345px"></svg>
+  <div class="box thm" data-from="1" style="left:110px;right:110px;top:590px">
+    <span class="name-tag">Theorem</span>
+    <p>Take the bowtie as the unit of area. Then every tile, and the hole of every ring in this talk, has area</p>
+    <p class="eq"><i>a</i> + <i>bτ</i><span style="font:400 42px/1 Alegreya,sans-serif;margin-left:60px">with integers <i class="math">a</i>, <i class="math">b</i> and the golden ratio <span class="math"><i>τ</i> = (1 + √5)/2</span>.</span></p>
   </div>
-  <aside>Take the bowtie as the unit of area. Then the bobbin has area exactly tau.
-NEXT: the smallest ring has 5 decagons. Its hole has the area 1 plus 3 tau, so one bowtie and three bobbins. And it works.
-NEXT: is this recipe unique? Yes. a counts bowties and b counts bobbins. Two different recipes for the same area would make tau a fraction, and tau is irrational. So the area of the hole tells us exactly how many tiles of each kind we need, before we try anything.
-If someone asks how we find the area: with the shoelace formula, from the corners of the hole. For all rings up to 13 decagons it gives whole numbers of tiles, so the area never tells us that a ring fails.</aside>
+  <p class="box" data-from="2" style="left:110px;right:110px;top:915px"><b>We use this a lot:</b> to fill the hole we need <b class="bow"><i class="math">a</i> bowties</b> and <b class="bob"><i class="math">b</i> bobbins</b>.</p>
+  <aside>Take the bowtie as the unit of area. Then the bobbin has area exactly tau. The decagon has area 1 plus 3 tau.
+NEXT: every area we meet has this form: a whole number plus a whole number times the golden ratio. The hole of the smallest ring is an example. It is itself a decagon, so its area is 1 plus 3 tau.
+NEXT: we use this a lot. The area of the hole tells us how many tiles we need, before we try anything. Here it is one bowtie and three bobbins, and it works.
+If someone asks why there is only one recipe: tau is irrational, so two different pairs a, b can not give the same area.
+If someone asks about decagons as tiles: a decagon can always be replaced by one bowtie and three bobbins.
+If someone asks how we know it for the holes: we computed the areas exactly, with the shoelace formula, for all rings up to 13 decagons and for the ring of 14. So the area never tells us that a ring fails.</aside>
 </section>
 
 <section class="bleed dark sizes" data-min="0:10">
@@ -458,7 +477,7 @@ NEXT: we draw the bands on each tile. They meet at the middle of the sides, so t
   <h2 data-from="6" style="top:auto;bottom:42px;right:auto;font-size:72px">Every fillable ring gives a new design</h2>
   <p class="box" data-from="6" style="right:110px;bottom:56px;margin:0;font-size:36px;color:#cdd3f2">We choose the ring, the filling and the colors.</p>
   <aside>Six designs, one at a time, like a small exhibition. All come from our list of rings.
-NEXT, five times: say only the name, wait a few seconds, and go on. Let the pictures work.
+NEXT, five times: say nothing, wait a few seconds, and go on. Let the pictures work.
 The orange numbers are the list from before: the free sides of each decagon. This short list is all we need to build the ring.
 NEXT: all six together. We make three choices: the ring, the filling and the colors. We have hundreds of rings, and many can be filled in more than one way, so there are many more designs.</aside>
 </section>
@@ -677,19 +696,19 @@ const FIG = {
     view(svg, box(all(R)));
   },
   open(svg) {                // the same numbers in another order: the chain does not close
-    const code = '11121323', h = headings(code), c = [[0, 0]]; h.forEach(j => c.push(add(c.at(-1), dir(j), STEP)));
+    const code = '11121323', h = headings(code).map(j => (j + 3) % 10), c = [[0, 0]]; h.forEach(j => c.push(add(c.at(-1), dir(j), STEP)));
     const D = c.slice(0, -1).map(decagon), L = h.map((j, i) => ({ ...tile(0, j, add(add(c[i], dir(j), TAU), tile(0, j, [0, 0]).pts[5], -1)), kind: 'link' }));
-    svg.innerHTML = L.map(t => piece(t)).join('') + D.map(t => piece(t)).join('') + c.slice(0, -1).map((p, i) => text(p, code[i], 1.25, { style: 'fill:#fff;font-weight:700' })).join('') +
+    const u = add(c[0], c.at(-1), -1), k = 1 / Math.hypot(...u), miss = `<g stroke-dasharray=".01 .42">${line(add(c.at(-1), u, 2 * k), add(c[0], u, -2 * k), 'var(--rust)', .2)}</g>`;
+    svg.innerHTML = miss + L.map(t => piece(t)).join('') + D.map(t => piece(t)).join('') + c.slice(0, -1).map((p, i) => text(p, code[i], 1.25, { style: 'fill:#fff;font-weight:700' })).join('') +
       `<g fill="none" stroke="var(--rust)" stroke-width=".12" stroke-dasharray=".35 .3">${decagon(c.at(-1)).pts.reduce((s, p, i) => s + (i ? 'L' : 'M') + f(p[0]) + ' ' + f(-p[1]), '<path d="')}Z"/></g>` + text(c.at(-1), '?', 1.6, { style: 'fill:var(--rust);font-weight:700' });
     view(svg, box([...D, ...L, decagon(c.at(-1))].flatMap(t => t.pts)));
   },
   areas(svg) {
     const T = tile(0, 0, [-.5, -.95]), B = tile(3, 0, [2.6, -.95]), R = ringOf('11111'), c = center(R.hole), move = p => [p[0] - c[0] + 9.4, p[1] - c[1]];
-    const m = t => ({ ...t, pts: t.pts.map(move) }), k = .62, sc = p => [9.4 + (p[0] - 9.4) * k, p[1] * k], q = t => ({ ...t, pts: t.pts.map(move).map(sc) });
-    const lab = (x, s) => text([x, -1.75], s, .42);
-    svg.innerHTML = piece(T) + piece(B) + `<text x="0" y="1.75" font-size=".42">area 1</text><text x="3.1" y="1.75" font-size=".42">area <tspan style="font-family:Garamond;font-style:italic">τ</tspan></text>` +
-      `<g ${at(from(1))}>` + R.links.map(t => piece(q(t), .035)).join('') + R.decagons.map(t => piece(q(t), .035)).join('') + byAngle(fills('11111')).map(t => piece(q(t), .035)).join('') + '</g>';
-    view(svg, [-1.6, -2.55, 14.2, 4.6]);
+    const k = .62, sc = p => [9.4 + (p[0] - 9.4) * k, p[1] * k], q = t => ({ ...t, pts: t.pts.map(move).map(sc) });
+    svg.innerHTML = piece(T) + piece(B) + `<text x="0" y="1.65" font-size=".56">area 1</text><text x="3.1" y="1.65" font-size=".56">area <tspan style="font-family:Garamond;font-style:italic">τ</tspan></text>` +
+      `<g ${at(from(1))}>` + R.links.map(t => piece(q(t), .035)).join('') + R.decagons.map(t => piece(q(t), .035)).join('') + byAngle(fills('11111')).map(t => piece(q(t), .035)).join('') + '<text x="14.6" y="-.4" font-size=".5">area of the hole</text><text x="14.6" y=".4" font-size=".64">1 + 3<tspan style="font-family:Garamond;font-style:italic">τ</tspan></text></g>';
+    view(svg, [-1.6, -2.55, 17.6, 4.6]);
   },
   wall(svg) { return ringGrid(svg, [5, 6, 7, 8, 9, 10, 11].flatMap(n => Object.keys(DATA.fills[n])), 1800, 876, false); },
   size(svg) { return ringGrid(svg, Object.keys(DATA.fills[svg.dataset.n]), 1230, 980, true); },
@@ -878,12 +897,12 @@ for (const el of document.querySelectorAll('[data-art]')) {
 }
 /* The gallery: one large design at each step, then all of them together. */
 for (const el of document.querySelectorAll('[data-gallery]')) {
-  const works = [['r11111', 'Ember', 5], ['r12221222', 'Lagoon', 8], ['r1313131313', 'Rose garden', 10], ['r114115114115', 'Pinwheel', 12], ['r121333121333', 'Glacier', 12], ['r132223132223', 'Meadow', 12]];
+  const works = [['r11111', 5], ['r12221222', 8], ['r1313131313', 10], ['r114115114115', 12], ['r121333121333', 12], ['r132223132223', 12]];
   const W = 1190, H = 900, k0 = .41;
-  el.innerHTML = works.map(([id, name, n], i) => {
-    const x = 60 + (i % 3) * 600 + (600 - W * k0) / 2, y = 40 + Math.floor(i / 3) * 440, v = document.getElementById('art-' + id).getAttribute('viewBox');
+  el.innerHTML = works.map(([id, n], i) => {
+    const x = 60 + (i % 3) * 600 + (600 - W * k0) / 2, y = 50 + Math.floor(i / 3) * 440, v = document.getElementById('art-' + id).getAttribute('viewBox');
     return `<div class="box work" style="left:60px;top:90px;width:${W}px;height:${H}px" data-small="translate(${x - 60}px,${y - 90}px) scale(${k0})"><svg viewBox="${v}"><use href="#art-${id}"/></svg></div>
-      <div class="box label"><p>${name}</p><p style="margin-bottom:26px">${n} decagons, made from the list</p><p class="code">${id.slice(1).match(n > 10 ? /.{6}/g : /.+/g).map(s => s.split('').join('&thinsp;')).join('<br>')}</p></div><p class="box name" style="left:${60 + (i % 3) * 600}px;top:${y + H * k0 + 6}px">${name}</p>`;
+      <div class="box label"><p>${n} decagons</p><p class="code">${id.slice(1).match(n > 10 ? /.{6}/g : /.+/g).map(s => s.split('').join('&thinsp;')).join('<br>')}</p></div>`;
   }).join('');
   const all = q => [...el.querySelectorAll(q)], pics = all('.work'), labels = all('.label');
   handlers[slides.indexOf(el.closest('section'))].push(k => {
