@@ -299,30 +299,35 @@ function byAngle(T) {
 }
 /* Figures made of several panels. */
 const EACH = {
-  history(el) {
-    const field = (x, y, w, n) => `<svg x="${x}" y="${y}" width="${w}" height="${w * .5625}" viewBox="0 0 2480 1395"><use href="#art-${n}"/></svg>`;
-    const patch = inside => { const id = 'c' + ids++; return `<clipPath id="${id}"><circle cx="120" cy="135" r="112"/></clipPath><g clip-path="url(#${id})">${inside}</g>`; };
-    const about = (w, n) => field(120 - w / 2, 135 - w * .5625 / 2, w, n);          // centered on the middle star
-    const tower = patch(`<rect width="240" height="270" fill="#1e2a78"/><g style="color:#fff">${about(1050, 'lines')}</g>`);
-    const shrine = patch(`<rect width="240" height="270" fill="#12a5a0"/><g style="color:#ffae35">${about(1500, 'lines')}</g><g style="color:#fff"><clipPath id="small"><circle cx="120" cy="135" r="43"/></clipPath><g clip-path="url(#small)">${about(400, 'lines')}</g></g>`);
-    const scroll = patch(`<rect width="240" height="270" fill="#fff"/><g style="color:#d92d4c">${about(1300, 'tiles')}</g><g style="color:#0d1140">${about(1300, 'thin')}</g>`) + '<circle cx="120" cy="135" r="111" fill="none" stroke="#0d1140" stroke-width="2"/>';
+  history(el) {              // two lines, art and mathematics, meet in 2007
     const penrose = () => {  // Robinson triangles, cut four times
       let T = [...Array(10).keys()].map(i => { let b = dir(i - .5), c = dir(i + .5); if (i % 2) [b, c] = [c, b]; return [0, [0, 0], b, c]; });
       const q = (a, b) => add(a, add(b, a, -1), 1 / TAU);
       for (let k = 0; k < 4; k++) T = T.flatMap(([t, a, b, c]) => { if (!t) { const p = q(a, b); return [[0, c, p, b], [1, p, c, a]]; } const u = q(b, a), v = q(b, c); return [[1, v, c, a], [1, u, v, b], [0, v, u, a]]; });
-      return `<g transform="translate(120 135) scale(112)">${T.map(([t, a, b, c]) => { const l = t ? 'var(--bow)' : 'var(--navy)', g = p => f(p[0]) + ' ' + f(-p[1]); return `<path d="M${g(a)}L${g(b)}L${g(c)}Z" fill="${l}" stroke="${l}" stroke-width=".006"/><path d="M${g(c)}L${g(a)}L${g(b)}" fill="none" stroke="#fff" stroke-width=".014" stroke-linejoin="round"/>`; }).join('')}</g>`;
+      return `<g transform="scale(126)">${T.map(([t, a, b, c]) => { const l = t ? 'var(--bow)' : 'var(--navy)', g = p => f(p[0]) + ' ' + f(-p[1]); return `<path d="M${g(a)}L${g(b)}L${g(c)}Z" fill="${l}" stroke="${l}" stroke-width=".006"/><path d="M${g(c)}L${g(a)}L${g(b)}" fill="none" stroke="#fff" stroke-width=".014" stroke-linejoin="round"/>`; }).join('')}</g>`;
+    };
+    const banded = (t, fill, k) => {   // one tile with its bands
+      const n = t.pts.length, c = center(t.pts), p = t.pts.map(q => add(q, c, -1)), M = p.map((q, i) => mid(q, p[(i + 1) % n])), d = p.map((q, i) => add(p[(i + 1) % n], q, -1));
+      const turn = ([x, y], a) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)], A = Math.PI * .3;
+      const path = M.map((m, i) => { const j = (i + 1) % n, u = turn(d[i], A), v = turn(d[j], -A).map(x => -x), w = add(M[j], m, -1), D = u[0] * v[1] - u[1] * v[0], K = Math.abs(D) < 1e-6 ? m : add(m, u, (w[0] * v[1] - w[1] * v[0]) / D); return `M${f(m[0])} ${f(-m[1])}L${f(K[0])} ${f(-K[1])}L${f(M[j][0])} ${f(-M[j][1])}`; }).join('');
+      return `<g transform="scale(${k})">${poly(p, fill, 0)}<path d="${path}" fill="none" stroke="#fff" stroke-width=".1" stroke-linejoin="round" stroke-linecap="round"/></g>`;
     };
     const walk = (dirs, z) => dirs.slice(0, -1).reduce((p, d) => [...p, add(p.at(-1), dir(d))], [z]);
-    const five = `<g transform="translate(120 135) scale(37)">${piece(decagon([-1.3, 1.25]), .05)}${poly(walk([0, 2, 4, 6, 8], [1.05, .75]), '#5ac8fa', .05)}${piece(tile(3, 0, [-2.2, -2.55]), .05)}${poly(walk([0, 2, 5, 7], [-.15, -2.15]), '#d92d4c', .05)}${piece(tile(0, 0, [1.75, -2.55]), .05)}</g>`;
-    const R = ringOf('11111'), b = box(all(R), .1), k = 232 / Math.max(b[2], b[3]);
-    const dewar = `<g transform="translate(${f(120 - k * (b[0] + b[2] / 2))} ${f(135 - k * (b[1] + b[3] / 2))}) scale(${f(k)})">${wall(R, .07)}${fills('11111').map(t => piece(t, .07)).join('')}</g>`;
-    el.innerHTML = [[0, tower, '1197', 'Maragha, Iran', 'A ten-sided tomb tower'],
-      [0, shrine, '1453', 'Isfahan, Iran', 'Small patterns inside a large one'],
-      [0, scroll, 'about 1500', 'Topkapi Scroll', 'A pattern book for builders'],
-      [1, penrose(), '1970s', 'Roger Penrose', 'A pattern that never repeats'],
-      [2, five, '2007', 'Lu and Steinhardt', 'Five girih tiles'],
-      [2, dewar, '2009', 'Robert Dewar', 'Asks about rings']]
-      .map(([s, pic, year, who, t]) => `<div class="stop" data-from="${s}"><svg viewBox="0 0 240 270" style="height:310px;overflow:visible">${pic}</svg><b>${year}</b><p><strong>${who}</strong><br>${t}</p></div>`).join('');
+    const five = `<g transform="scale(39)">${piece(decagon([-1.3, 1.25]), .05)}${poly(walk([0, 2, 4, 6, 8], [1.05, .75]), '#5ac8fa', .05)}${piece(tile(3, 0, [-2.2, -2.55]), .05)}${poly(walk([0, 2, 5, 7], [-.15, -2.15]), '#d92d4c', .05)}${piece(tile(0, 0, [1.75, -2.55]), .05)}</g>`;
+    const R = ringOf('11111'), b = box(all(R), .1), k = 260 / Math.max(b[2], b[3]);
+    const dewar = `<g transform="scale(${f(k)}) translate(${f(-b[0] - b[2] / 2)} ${f(-b[1] - b[3] / 2)})">${wall(R, .07)}${fills('11111').map(t => piece(t, .07)).join('')}</g>`;
+    const photo = (name, drawing) => PHOTOS[name] ? `<clipPath id="photo-${name}"><circle r="135"/></clipPath><image href="${PHOTOS[name]}" x="-135" y="-135" width="270" height="270" preserveAspectRatio="xMidYMid slice" clip-path="url(#photo-${name})"/><circle r="135" fill="none" stroke="var(--bow)" stroke-width="6"/>` : drawing;
+    const Y = 455, stop = (s, x, pic, year, who, color) => `<g ${at(from(s))}><path d="M${x} ${Y}V${Y - 70}" stroke="${color}" stroke-width="8"/><g transform="translate(${x} ${Y - 205})">${pic}</g><circle cx="${x}" cy="${Y}" r="17" fill="#fff" stroke="${color}" stroke-width="9"/>${label(x, Y + 78, year, who)}</g>`;
+    const label = (x, y, year, who, more = '') => `<text x="${x}" y="${y}" font-size="60" style="font-family:Garamond;font-weight:600;${more}">${year}</text><text x="${x}" y="${y + 54}" font-size="36" style="${more}">${who}</text>`;
+    const road = (d, color, s) => `<path d="${d}" fill="none" stroke="${color}" stroke-width="12" stroke-linecap="round"${at(from(s))}/>`;
+    el.innerHTML = `<svg viewBox="0 0 1920 900" style="width:1920px;height:900px">` +
+      road(`M70 ${Y}H1130`, 'var(--bow)', 0) + road(`M1130 ${Y}H1330`, 'var(--bow)', 2) + road(`M880 750H1010C1160 750 1130 ${Y} 1330 ${Y}`, 'var(--bob)', 1) + road(`M1330 ${Y}H1850`, 'var(--navy)', 2) +
+      `<text x="70" y="${Y - 40}" font-size="38" style="text-anchor:start;font-weight:700;fill:#96660a">Art</text>` +
+      stop(0, 270, photo('tower', banded(decagon([0, 0]), 'var(--navy)', 80)), '1197', 'Maragha, Iran', 'var(--bow)') +
+      stop(0, 600, photo('shrine', banded(tile(3, 0, [0, 0]), 'var(--bob)', 105)), '1453', 'Isfahan, Iran', 'var(--bow)') +
+      stop(0, 930, photo('scroll', banded({ pts: walk([0, 2, 4, 6, 8], [0, 0]) }, 'var(--rust)', 150)), 'about 1500', 'Topkapi Scroll', 'var(--bow)') +
+      `<g ${at(from(1))}><g transform="translate(790 750) scale(.82)">${penrose()}</g><text x="1130" y="752" font-size="38" style="text-anchor:start;font-weight:700;fill:#11706e">Mathematics</text>${label(640, 725, '1970s', 'Roger Penrose', 'text-anchor:end')}</g>` +
+      stop(2, 1380, five, '2007', 'Lu and Steinhardt', 'var(--navy)') + stop(2, 1700, dewar, '2009', 'Robert Dewar', 'var(--navy)') + '</svg>';
   },
   six(el) {
     const a = S36 / TAU, dx = (7 - 4 * TAU) / 2, low = decagon([0, -RHO]), up = decagon([dx, a + RHO]);

@@ -43,8 +43,6 @@ svg [data-from], [data-from] { opacity: 0; transition: opacity .45s; }
 [data-from].in { opacity: 1; }
 [data-until] { transition: opacity .45s; }
 [data-until].out { opacity: 0; visibility: hidden; }
-.stop b { display: block; font: 600 52px/1 Garamond, Georgia, serif; margin: 20px 0 12px; }
-.stop p { font-size: 31px; line-height: 1.25; }
 .late { opacity: 0; }
 .filled .late { opacity: 1; transition: opacity .4s; }
 .sizes .n { margin: 0; font: 600 300px/.8 Garamond, Georgia, serif; color: var(--bow); }

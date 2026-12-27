@@ -13,6 +13,7 @@ art = ''.join(p.read_text().replace('<svg xmlns="http://www.w3.org/2000/svg"', f
               for p in sorted((src / 'art').glob('*.svg')))
 code = qrcode.make('https://reben80.github.io/girih-circuit/', image_factory=qrcode.image.svg.SvgPathImage, border=0).to_string(encoding='unicode')
 code = re.sub(r'width="[^"]*" height="[^"]*"', 'style="width:100%;display:block"', code)
+photos = {p.stem: 'data:image/jpeg;base64,' + base64.b64encode(p.read_bytes()).decode() for p in sorted((src / 'photos').glob('*.jpg'))}
 slides = read('slides.html').replace('<div data-qr', '<div').replace('border-radius:14px"></div>', f'border-radius:14px">{code}</div>')
 (here / 'index.html').write_text(f'''<!DOCTYPE html>
 <html lang="en">
@@ -28,6 +29,7 @@ slides = read('slides.html').replace('<div data-qr', '<div').replace('border-rad
 <script>
 const DATA = {read('data.json')};
 const PATTERN = {read('pattern.json')};
+const PHOTOS = {json.dumps(photos)};
 {read('figures.js')}
 {read('deck.js')}
 </script>
