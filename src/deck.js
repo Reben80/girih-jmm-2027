@@ -8,23 +8,6 @@ for (const el of document.querySelectorAll('[data-art]')) {
   el.setAttribute('viewBox', sym.getAttribute('viewBox'));
   el.innerHTML = `<use href="#art-${el.dataset.art}"/>`;
 }
-/* The gallery: one large design at each step, then all of them together. */
-for (const el of document.querySelectorAll('[data-gallery]')) {
-  const works = [['r11111', 5], ['r12221222', 8], ['r1313131313', 10], ['r114115114115', 12], ['r121333121333', 12], ['r132223132223', 12]];
-  const W = 1190, H = 900, k0 = .41;
-  el.innerHTML = works.map(([id, n], i) => {
-    const x = 60 + (i % 3) * 600 + (600 - W * k0) / 2, y = 50 + Math.floor(i / 3) * 440, v = document.getElementById('art-' + id).getAttribute('viewBox');
-    return `<div class="box work" style="left:60px;top:90px;width:${W}px;height:${H}px" data-small="translate(${x - 60}px,${y - 90}px) scale(${k0})"><svg viewBox="${v}"><use href="#art-${id}"/></svg></div>
-      <div class="box label"><p>${n} decagons</p><p class="code">${id.slice(1).match(n > 10 ? /.{6}/g : /.+/g).map(s => s.split('').join('&thinsp;')).join('<br>')}</p></div>`;
-  }).join('');
-  const all = q => [...el.querySelectorAll(q)], pics = all('.work'), labels = all('.label');
-  handlers[slides.indexOf(el.closest('section'))].push(k => {
-    const end = k >= works.length;
-    el.classList.toggle('together', end);
-    pics.forEach((e, i) => { e.style.transform = end ? e.dataset.small : ''; e.classList.toggle('shown', end || i === k); });
-    labels.forEach((e, i) => e.classList.toggle('shown', i === k));
-  });
-}
 for (const el of document.querySelectorAll('[data-fig-each]')) EACH[el.dataset.figEach](el);
 for (const el of document.querySelectorAll('[data-fig]')) {
   const h = FIG[el.dataset.fig](el);

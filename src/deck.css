@@ -54,14 +54,6 @@ svg [data-from], [data-from] { opacity: 0; transition: opacity .45s; }
 .thm .name-tag { display: block; font: 600 40px/1 Garamond, Georgia, serif; color: var(--rust); margin-bottom: 18px; }
 .thm .eq { font: 600 66px/1.15 Garamond, Georgia, serif; margin: 14px 0 0; }
 
-/* gallery */
-.work { transform-origin: 0 0; }
-.work, .label { opacity: 0; transition: opacity .6s, transform 1.2s cubic-bezier(.3,0,.2,1); }
-.work.shown, .label.shown { opacity: 1; }
-.label { left: 1310px; width: 560px; top: 400px; color: #cdd3f2; }
-.label p:first-child { font: 600 92px/1 Garamond, Georgia, serif; color: #eaf2f7; margin-bottom: 26px; }
-.label .code { font: 600 58px/1.1 Garamond, Georgia, serif; color: var(--bow); }
-
 /* title */
 .title .panel { position: absolute; left: 0; top: 0; bottom: 0; width: 1010px; background: #141a4d; border-right: 10px solid var(--bow); padding: 150px 90px 0 110px; }
 .title .panel::after { content: ""; position: absolute; top: 0; bottom: 0; right: 14px; border-right: 3px solid var(--bow); }

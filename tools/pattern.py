@@ -94,10 +94,6 @@ def ramp(S,t):
     t=max(0,min(1,t))*(len(S)-1);i=min(int(t),len(S)-2);return mix(S[i],S[i+1],t-i)
 # Colors from the center outward.
 SUNSET=['#ffc23c','#ff8a3c','#f7564a','#d9337a','#8a34a8','#3b3fc4','#1480c8','#12b0ac']
-LAGOON=['#f4e04d','#8fd14f','#18b7a0','#0b7fb8','#2b3fa8','#5a2a9c']
-ROSE=['#ffc9b8','#ff8fa3','#e83f7f','#a02c9c','#4a2ea0']
-FIRE=['#ffd95a','#ffae35','#ff7a35','#e23452','#8a1f5c']
-ICE=['#a5ecf5','#5ac8fa','#2f7bf0','#4339c9','#7a2bb8']
 INK,WHITE='#141a4d','#ffffff'
 def look(colors,center,R,night=False):
     """Colors follow the distance from center (up to R). Dark stars at night, white stars by day."""

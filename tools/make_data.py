@@ -10,10 +10,6 @@ here = pathlib.Path(__file__).resolve().parent
 src = here.parent / 'src'
 tmp = pathlib.Path(tempfile.mkdtemp())
 Z, TAU = pattern.Z, (1 + 5 ** .5) / 2
-STEP = TAU + 2
-ART = {'11111': pattern.FIRE, '12221222': pattern.LAGOON, '1313131313': pattern.ROSE,
-       '114115114115': pattern.SUNSET, '121333121333': pattern.ICE, '132223132223': pattern.LAGOON}
-H14 = [0, 0, 1, 3, 4, 6, 6, 5, 5, 6, 8, 9, 1, 1]
 
 def program(name):
     subprocess.run(['g++', '-O2', '-std=c++17', here / f'{name}.cpp', '-o', tmp / name], check=True)
@@ -41,21 +37,6 @@ def packed(tiles):
         r.append([3 * k, d[i], round(p[i].real, 4), round(p[i].imag, 4)])
     return r
 
-def wall(h):
-    centers = [0j]
-    for j in h[:-1]: centers.append(centers[-1] + STEP * Z[j])
-    pieces = [('d', [c + TAU * Z[k] for k in range(10)]) for c in centers]
-    for c, j in zip(centers, h):
-        p = [0j]
-        for d in pattern.BT[:5]: p.append(p[-1] + Z[(j + d) % 10])
-        pieces.append(('t', [v + c + TAU * Z[j] - p[5] for v in p]))
-    return pieces
-
-def headings(code):
-    h = [0]
-    for g in code[1:]: h.append((h[-1] + 3 - int(g)) % 10)
-    return h
-
 def save(name, tiles, colors, box=None, center=None, night=False):
     if box is None:
         z, m = [q for _, p in tiles for q in p], .12
@@ -68,10 +49,10 @@ def save(name, tiles, colors, box=None, center=None, night=False):
 
 list_rings, fill, trace = map(program, ['list_rings', 'fill_rings', 'trace_search'])
 print(list_rings('12'))
-data, filled = {}, {}
+data = {}
 for n in range(5, 13):
     f = fillings(fill('500000', '1', '0', text=(tmp / f'sclean{n}.txt').read_text()))
-    print(n, 'decagons:', len(f), 'rings filled'); filled |= f
+    print(n, 'decagons:', len(f), 'rings filled')
     if n < 12: data[n] = {g: packed(t) for g, t in f.items()}
 steps = []
 for l in trace('500000', '1', '0', text='121243121243\n').splitlines():
@@ -86,4 +67,3 @@ right = [['tbd'.index(t.k), [[round(z.real, 4), round(z.imag, 4)] for z in t.p]]
          if max(z.real for z in t.p) > -.1 and min(z.real for z in t.p) < 12.4 and any(abs(z.imag) < 7 for z in t.p)]
 (src / 'pattern.json').write_text(json.dumps(right, separators=(',', ':')))
 save('field', [(t.k, t.p) for t in tiles], pattern.SUNSET, (-12.4, -6.975, 12.4, 6.975), night=True)
-for g, colors in ART.items(): save('r' + g, wall(headings(g)) + [('tb'[k], p) for k, p in filled[g]], colors)
