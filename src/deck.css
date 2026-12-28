@@ -100,3 +100,4 @@ html.print * { transition: none !important; }
 .history { left: 110px; top: 235px; margin: 0; padding: 0; list-style: none; }
 .history li { display: grid; grid-template-columns: 84px 270px auto; column-gap: 36px; align-items: center; height: 84px; margin: 0 0 40px; padding: 0; font-size: 48px; line-height: 1; }
 .history svg { width: 84px; height: 84px; }
+.answer { left: 110px; top: 300px; margin: 0; padding-left: 1em; font-size: 68px; }

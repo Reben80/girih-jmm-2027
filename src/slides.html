@@ -257,7 +257,7 @@ Give the audience a moment to look. It is natural to believe that it always work
   </div>
   <aside>This ring has 14 decagons.
 NEXT: the area test is perfect: 12 bowties and 17 bobbins. So the area gives no reason to fail.
-NEXT: but no filling exists. And we can prove it by hand. The next three slides are the proof.</aside>
+NEXT: but no filling exists. And we can prove it by hand. The next two slides are the proof.</aside>
 </section>
 
 <section data-steps="1" data-min="0:45">
@@ -273,22 +273,8 @@ Look at the side AB of the lower decagon. If the hole is filled, some tile must 
   <div class="grid" data-fig-each="six" style="top:205px;grid-template-columns:repeat(3,1fr);gap:26px 40px"></div>
   <aside>The tile on AB must use the whole side AB. The reason: a corner in the middle of a side needs corners that add up to 180 degrees, and 72, 144 and 216 never do.
 So there are three ways to place a bowtie and three ways to place a bobbin.
-Press NEXT six times, one for each. Red shows where the tile runs into the upper decagon. All six fail.</aside>
-</section>
-
-<section data-steps="3" data-min="1:15">
-  <h2>Why nothing fits</h2>
-  <svg class="box" data-fig="why" style="left:90px;top:210px;width:1010px;height:790px"></svg>
-  <div class="box" style="left:1170px;width:650px;top:250px">
-    <p data-from="1">Let <i class="math">Q</i> be the point straight above the middle of <i class="math">AB</i>, on the upper decagon.</p>
-    <p data-from="2">Both sides of the tile next to <i class="math">AB</i> reach up to the height of <i class="math">Q</i>, and lean in by at most 0.118. That is far less than ½.</p>
-    <p data-from="3">So every tile on <i class="math">AB</i> has <i class="math">Q</i> <b>inside</b>, and overlaps the upper decagon. <span style="display:inline-block;width:.62em;height:.62em;background:currentColor;margin-left:.2em"></span></p>
-  </div>
-  <aside>One picture explains all six cases.
-NEXT: Q is the point above the middle of AB. It lies on the side of the upper decagon, because the upper decagon is moved sideways by only 0.264, less than one half.
-NEXT: the sides of any tile rise at least to this height, and they lean inward by at most 0.118.
-NEXT: so Q is strictly inside the tile. But Q is on the decagon, so the tile and the decagon overlap. That is the whole proof.
-If someone asks about the bowtie: we use only its lower half, which is convex.</aside>
+Press NEXT six times, one for each. Red shows where the tile runs into the upper decagon. All six fail. So no tile can cover AB, and that is the whole proof.
+If someone asks for one reason for all six: take the point on the upper decagon straight above the middle of AB. The sides of every tile on AB rise at least to this height, and they lean inward by at most 0.118, far less than one half. So the point is inside the tile, and the tile overlaps the decagon.</aside>
 </section>
 
 <section data-steps="3" data-min="0:45">
@@ -345,45 +331,26 @@ So we have a computer proof but no short proof by hand. If you find one, please 
 
 <section data-min="1:00">
   <h2>The answer</h2>
-  <p class="box" style="left:110px;right:200px;top:210px;font:500 70px/1.18 Garamond,Georgia,serif">A ring of <i>n</i> decagons that cannot be filled exists exactly when <span class="rust"><i>n</i> is 12 or more</span>.</p>
-  <svg class="box" data-fig="line" style="left:110px;top:490px;width:1700px;height:440px"></svg>
+  <ul class="box big answer">
+    <li><b>5 to 11 decagons:</b> every ring <b class="bob">can</b> be filled.</li>
+    <li><b>12 or more:</b> for each size, some ring <b class="rust">cannot</b>.</li>
+  </ul>
+  <p class="box soft" style="left:110px;top:600px">Up to 13: backtracking search. From 14 up: proof by hand.</p>
   <aside>So the answer to the question is no, not always.
 From 5 to 11 every ring can be filled. At 12 and 13 a few fail. From 14 up there is always one that fails.
 Be clear about the two kinds of proof: up to 13 it is an exhaustive backtracking search by computer. From 14 up it is a proof by hand.
 All this is for the joint that we read from Dewar's drawing.</aside>
 </section>
 
-<section class="bleed dark" data-steps="1" data-min="0:45">
-  <svg class="box" data-fig="plainring" style="left:60px;top:60px;width:960px;height:960px"></svg>
-  <div class="box art" data-from="1" style="left:60px;top:60px;width:960px;height:960px;transition-duration:1.4s"><svg data-art="r2222222222"></svg></div>
-  <div class="box" style="left:1130px;width:680px;top:400px">
-    <p style="font:600 80px/1.05 Garamond,Georgia,serif">A filled ring is already a pattern</p>
-    <p style="margin-top:30px;color:#cdd3f2">Draw the bands on each tile, and they join by themselves.</p>
-    <p style="color:#cdd3f2">The color shows the distance from the center.</p>
-  </div>
-  <aside>Now back to the art. This is a filled ring of 10 decagons.
-NEXT: we draw the bands on each tile. They meet at the middle of the sides, so they always join. The mathematics gives us the pattern for free.</aside>
-</section>
-
 <section class="bleed dark" data-steps="6" data-min="1:15">
   <div class="art" data-gallery></div>
   <h2 data-from="6" style="top:auto;bottom:42px;right:auto;font-size:72px">Every fillable ring gives a new design</h2>
   <p class="box" data-from="6" style="right:110px;bottom:56px;margin:0;font-size:36px;color:#cdd3f2">We choose the ring, the filling and the colors.</p>
-  <aside>Six designs, one at a time, like a small exhibition. All come from our list of rings.
+  <aside>Now back to the art. A filled ring gives a pattern: draw the bands on each tile. They meet at the middle of the sides, so they always join. The color shows the distance from the center.
+Six designs, one at a time, like a small exhibition. All come from our list of rings.
 NEXT, five times: say nothing, wait a few seconds, and go on. Let the pictures work.
 The orange numbers are the list from before: the free sides of each decagon. This short list is all we need to build the ring.
 NEXT: all six together. We make three choices: the ring, the filling and the colors. We have hundreds of rings, and many can be filled in more than one way, so there are many more designs.</aside>
-</section>
-
-<section class="bleed dark" data-min="0:45">
-  <div class="box art" style="left:60px;top:90px;width:1190px;height:900px"><svg data-art="ring14"></svg></div>
-  <div class="box" style="left:1310px;width:530px;top:360px">
-    <p style="font:600 80px/1.05 Garamond,Georgia,serif">And one that can never be finished</p>
-    <p style="margin-top:30px;color:#cdd3f2">The ring of 14. The color is hottest near the narrow place that stops us.</p>
-  </div>
-  <aside>And this is our ring of 14 with the same decoration. The border is perfect, but with these tiles nobody can ever finish the middle.
-I like this as a picture of the theorem.
-The color shows the distance from the narrow place: yellow is close, blue is far.</aside>
 </section>
 
 <section data-min="1:00">

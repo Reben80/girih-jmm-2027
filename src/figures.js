@@ -199,17 +199,6 @@ const FIG = {
       raf = requestAnimationFrame(go);
     };
   },
-  why(svg) {
-    const a = S36 / TAU, dx = (7 - 4 * TAU) / 2, low = decagon([0, -RHO]), up = decagon([dx, a + RHO]), t = tile(3, 0, [-.5, 0]), Q = [0, a], id = 'c' + ids++;
-    const lean = a / Math.tan(Math.PI * .4);
-    svg.innerHTML = `<clipPath id="${id}">${poly(up.pts, '#000', 0)}</clipPath>` + piece(low, .015) + piece(up, .015) +
-      `<g ${at(from(3))}>${poly(t.pts, 'var(--bob)', .012, {})}${poly(t.pts, 'var(--rust)', 0, { opacity: .9, 'clip-path': `url(#${id})` })}</g>` +
-      `<g ${at(from(2))}>${poly([[-.5, 0], [.5, 0], [.5 - lean, a], [-.5 + lean, a]], 'var(--bow)', 0, {})}</g>` +
-      line([-.5, 0], [.5, 0], 'var(--rust)', .022) + text([-.43, -.09], 'A', .11, { class: 'g', style: 'fill:#fff' }) + text([.43, -.09], 'B', .11, { class: 'g', style: 'fill:#fff' }) +
-      `<g ${at(from(1))}>${line([0, 0], Q, 'var(--ink)', .009, { 'stroke-dasharray': '.03 .03' })}${dot(Q, .034, '#fff', { stroke: 'var(--rust)', 'stroke-width': .02 })}${text([.09, a + .09], 'Q', .13, { class: 'g', style: 'fill:#fff' })}</g>` +
-      `<g>${line([.93, 0], [.93, a], 'var(--ink)', .008)}${line([.9, 0], [.96, 0], 'var(--ink)', .008)}${line([.9, a], [.96, a], 'var(--ink)', .008)}${text([1.09, a / 2], '0.363', .085)}</g>`;
-    svg.style.overflow = 'hidden'; view(svg, [-1.2, -1.28, 2.4, 2.4 * 790 / 1010]);
-  },
   family(svg) {
     const E = [5, 5, 6, 8, 9, 1, 1], O = [5, 5, 5, 7, 9, 9, 1, 1], w = [23, 26, 29, 33]; let x = 0, s = '';
     for (let k = 0; k < 4; k++) {
@@ -243,21 +232,6 @@ const FIG = {
         else { stack.pop(); g.lastChild.remove(); while (i < tr.length && !tr[i]) { i++; g.lastChild.remove(); } }
       }, 30);
     };
-  },
-  line(svg) {
-    const X = n => (n - 4.5) * 106, y = 170; let s = '';
-    for (let n = 5; n <= 20; n++) {
-      const bad = n >= 12; s += `<circle cx="${X(n)}" cy="${y}" r="40" fill="${bad ? 'var(--rust)' : 'var(--bob)'}"/><text x="${X(n)}" y="${y + 1}" font-size="40" style="fill:#fff;font-weight:700">${n}</text>`;
-    }
-    const br = (a, b, t1, t2, up) => { const x0 = X(a) - 40, x1 = X(b) + 40, yy = y + 78; return `<path d="M${x0} ${yy}v16H${x1}v-16" fill="none" stroke="var(--ink)" stroke-width="4"/><text x="${(x0 + x1) / 2}" y="${yy + 60}" font-size="40" style="font-weight:700">${t1}</text><text x="${(x0 + x1) / 2}" y="${yy + 108}" font-size="36" style="fill:var(--soft)">${t2}</text>`; };
-    s += `<text x="${X(8)}" y="70" font-size="42" style="fill:#11706e;font-weight:700">every ring can be filled</text><text x="${X(16)}" y="70" font-size="42" style="fill:var(--rust);font-weight:700">some ring cannot be filled</text>`;
-    s += br(5, 13, 'Backtracking search', 'all rings checked') + br(14, 20, 'Proof by hand', 'one ring for each size, no end');
-    s += `<text x="${X(20.75)}" y="${y - 6}" font-size="60" style="fill:var(--rust);font-weight:700">…</text>`;
-    svg.innerHTML = s; svg.setAttribute('viewBox', '0 0 1760 440');
-  },
-  plainring(svg) {
-    const g = '2222222222', R = ringOf(g); svg.innerHTML = wall(R, .06) + fills(g).map(t => piece(t, .06)).join('');
-    view(svg, box(all(R), .12));
   },
   openring(svg) { const R = ringOf('121243121243'); svg.innerHTML = poly(R.hole, COLORS.hole, 0) + wall(R) + text(center(R.hole), '?', 3.4, { style: 'font-family:Garamond;fill:var(--rust);font-weight:600' }); view(svg, box(all(R))); },
 };
