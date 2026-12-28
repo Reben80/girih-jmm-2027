@@ -34,8 +34,8 @@ b { font-weight: 700; }
 .dark .bow { color: var(--bow); } .dark .bob { color: #6fd8d2; } .dark .rust { color: #ff8fa3; }
 .box { position: absolute; }
 .box svg, svg.box { display: block; }
-.no { position: absolute; right: 48px; bottom: 30px; font-size: 24px; color: var(--soft); font-variant-numeric: tabular-nums; }
-.bleed > .no, .title > .no { display: none; }
+.no { position: absolute; right: 48px; bottom: 26px; font-size: 32px; line-height: 1; color: var(--soft); font-variant-numeric: lining-nums tabular-nums; z-index: 5; }
+.bleed > .no { right: 34px; bottom: 18px; padding: 8px 14px; border-radius: 10px; background: var(--deep); color: #fff; }
 svg { overflow: visible; }
 svg text { font-family: Alegreya, "Segoe UI", sans-serif; fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
 svg text.g { font-family: Garamond, Georgia, serif; font-style: italic; }
